@@ -520,6 +520,24 @@
   .chain-preset em{font-style:normal;color:var(--primary);font-weight:700}
   .chain-empty{padding:14px;border:1px dashed var(--line2);border-radius:var(--radius-sm);
     font-size:12px;color:var(--faint);line-height:1.8}
+  /* 案件プロファイル */
+  .prof-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0}
+  .prof-sum{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+  .prof-tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--surface2);
+    border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--ink)}
+  .prof-tag b{color:var(--primary)}
+  .prof-toggle{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);cursor:pointer}
+  .prof-toggle input{margin:0}
+  .prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .prof-grid label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;color:var(--sub)}
+  .prof-grid input,.prof-grid select{padding:8px 9px;border-radius:8px;border:1px solid var(--line2);
+    background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px}
+  .prof-grid input:focus,.prof-grid select:focus{outline:none;border-color:var(--primary)}
+  .prof-grid .hint{font-weight:400;font-size:10.5px;color:var(--faint)}
+  .prof-warn{margin-top:10px;padding:10px 12px;border-radius:var(--radius-sm);
+    border:1px solid var(--warn-line,#c98a2e);background:var(--warn-bg,rgba(201,138,46,.12));
+    font-size:11.5px;line-height:1.8;color:var(--ink)}
+  .prof-warn b{display:block;margin-bottom:3px}
   .lg-edge{fill:none;stroke:var(--line2);stroke-width:2}
   .lg-edge.back{stroke:var(--primary);stroke-dasharray:5 4}
   .lg-arrowhead{fill:var(--line2)}
@@ -583,6 +601,7 @@
     </div>
     <div class="hd-spacer"></div>
     <div class="hd-count" id="hdCount"></div>
+    <button class="theme-btn" id="hdProfile" title="案件プロファイル（使っているエージェント・言語・コマンドを登録する）" aria-label="案件プロファイル">🧭</button>
     <button class="theme-btn" id="hdChain" title="複数のループを1本の手順につなげる（テンプレあり）" aria-label="ループをつなげる">🔗</button>
     <button class="theme-btn" id="themeBtn" title="ライト／ダーク切替" aria-label="テーマ切替">◐</button>
   </div>
@@ -599,6 +618,15 @@
     <button class="src-tab" data-src="alh" id="tabALH">🧩 ALH ループ <span id="alhTabCount">（読込中…）</span></button>
     <button class="src-tab" data-src="ale" id="tabALE">📐 ALE ループ <span id="aleTabCount">（読込中…）</span></button>
     <button class="src-tab" data-src="le" id="tabLE">🎓 LE ループ <span id="leTabCount">（読込中…）</span></button>
+  </div>
+
+  <!-- 案件プロファイル（設定済みのときだけ出る） -->
+  <div class="prof-bar" id="profBar" style="display:none">
+    <div class="prof-sum" id="profSum"></div>
+    <label class="prof-toggle" title="この案件のスタック・エージェントと食い違うループを一覧から隠す">
+      <input type="checkbox" id="profHide"> 合わないループを隠す<span id="profHideCount"></span>
+    </label>
+    <button class="btn" id="profEdit" style="padding:4px 10px;font-size:11.5px">編集</button>
   </div>
 
   <!-- ① DI サマリー -->
@@ -835,6 +863,90 @@
 </div>
 
 <!-- ループ連結（スタッキング） -->
+<!-- 案件プロファイル -->
+<div class="overlay" id="profOverlay" role="dialog" aria-modal="true" aria-label="案件プロファイル">
+  <div class="modal" style="width:min(860px,100%)">
+    <div class="m-head">
+      <div class="m-title">
+        <div class="badges"><span class="badge type">🧭 案件プロファイル</span></div>
+        <h3>この案件の前提を登録する</h3>
+        <div class="dl-label" style="margin-top:6px">
+          登録すると、書き出したループの <b>汎用コマンドがこの案件のコマンドに置き換わり</b>、
+          前提の食い違うループを一覧から隠せます。保存先はこのブラウザだけ（サーバーには送りません）。
+        </div>
+      </div>
+      <button class="m-close" id="profClose" aria-label="閉じる">✕</button>
+    </div>
+    <div class="m-body" style="overflow-y:auto">
+      <div class="m-sec">
+        <b class="lbl">環境</b>
+        <div class="prof-grid">
+          <label>案件名 <span class="hint">書き出しに記載されます</span>
+            <input type="text" id="profName" placeholder="例：ヨシケイ CRレポート自動化"></label>
+          <label>使うエージェント
+            <select id="profAgent">
+              <option value="">未設定</option>
+              <option value="claude-code">Claude Code</option>
+              <option value="codex">Codex</option>
+              <option value="cursor">Cursor</option>
+              <option value="other">その他</option>
+            </select></label>
+          <label>言語・スタック
+            <select id="profStack">
+              <option value="">未設定</option>
+              <option value="node">JavaScript / TypeScript</option>
+              <option value="python">Python</option>
+              <option value="go">Go</option>
+              <option value="php">PHP</option>
+              <option value="ruby">Ruby</option>
+              <option value="other">その他</option>
+            </select></label>
+          <label>CI
+            <select id="profCi">
+              <option value="">未設定</option>
+              <option value="github-actions">GitHub Actions</option>
+              <option value="gitlab-ci">GitLab CI</option>
+              <option value="circleci">CircleCI</option>
+              <option value="none">CI なし</option>
+            </select></label>
+        </div>
+      </div>
+      <div class="m-sec">
+        <b class="lbl">コマンド <span class="lbl-note">＝書き出し時に汎用コマンドをこれに置き換えます</span></b>
+        <div class="prof-grid">
+          <label>テスト <span class="hint">npm test / pytest などを置換</span>
+            <input type="text" id="profTest" placeholder="例：pytest -q"></label>
+          <label>ビルド <span class="hint">npm run build などを置換</span>
+            <input type="text" id="profBuild" placeholder="例：make build"></label>
+          <label>lint・型チェック <span class="hint">npm run lint などを置換</span>
+            <input type="text" id="profLint" placeholder="例：ruff check . && mypy ."></label>
+          <label>ブランチ運用 <span class="hint">書き出しの前提に載ります</span>
+            <input type="text" id="profBranch" placeholder="例：main直push禁止。feature/* で作業しPRを出す"></label>
+        </div>
+      </div>
+      <div class="m-sec">
+        <b class="lbl">停止の既定値 <span class="lbl-note">＝ループ側で指定がないときに使われます</span></b>
+        <div class="prof-grid">
+          <label>予算・時間の上限
+            <input type="text" id="profBudget" placeholder="例：1回あたり5ドル / 30分"></label>
+          <label>戻し先（エスカレーション）
+            <input type="text" id="profEscalate" placeholder="例：担当者にChatwork通知して停止"></label>
+        </div>
+        <div class="prof-warn" id="profWarn" style="display:none"></div>
+      </div>
+      <div class="m-sec">
+        <div class="prompt-head"><b>反映状況</b>
+          <span>
+            <button class="btn primary" id="profSave">保存して反映</button>
+            <button class="btn" id="profClear">消去</button>
+          </span>
+        </div>
+        <pre class="cust-out" id="profPreview" style="white-space:pre-wrap"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="chainOverlay" role="dialog" aria-modal="true" aria-label="ループをつなげる">
   <div class="modal" style="width:min(900px,100%)">
     <div class="m-head">
@@ -1290,6 +1402,7 @@ function apply(){
     (state.type==="all"     || l._type===state.type) &&
     (!q.length || q.every(group=>group.some(w=>l._search.includes(w))))
   );
+  if(PROF_HIDE && profActive()) filtered = filtered.filter(l=>profileFit(l._search||loopBlob(l)).ok);
   syncControls();
   renderAxisDetail();
   renderGrid();
@@ -1646,7 +1759,7 @@ function openModal(l){
   // カスタマイザーを右カラムに注入
   $("#mCust").innerHTML = buildCustPanel();
   initCustPanel(l.title, l.kickoffPrompt, l.goal, "");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 function closeModal(){
@@ -1809,6 +1922,7 @@ function renderELGrid(){
   let loops=EL_DATA.loops;
   if(elCatFilter!=="all") loops=loops.filter(l=>l.category.slug===elCatFilter);
   if(elTypeFilter!=="all") loops=loops.filter(l=>l._type===elTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>
     elTitle(l).toLowerCase().includes(q)||elDesc(l).toLowerCase().includes(q)||
     l.title.toLowerCase().includes(q)||(l.keywords||[]).some(k=>k.toLowerCase().includes(q))||
@@ -1981,7 +2095,7 @@ function stopRulesBlock(o){
    "> 次のいずれかに該当した時点で即座に停止する。",""];
   L.push(`- **成功**: ${o.exit||"完了条件を満たしたとき"}`);
   L.push(`- **回数上限**: ${s.maxTurns||5} 回試して未達なら打ち切る（ツール呼び出しを伴うターンを数える）`);
-  L.push(`- **予算上限**: ${s.budget||"（要設定：金額または時間の上限を必ず決める。サブエージェントの消費も合算）"}`);
+  L.push(`- **予算上限**: ${s.budget||(PROF&&PROF.budget)||"（要設定：金額または時間の上限を必ず決める。サブエージェントの消費も合算）"}`);
   L.push(`- **無進展**: 直近 ${s.noProgress||3} 回で成果物に変化がなければ打ち切る`);
   L.push(`- **異常パターン**: ${(s.abort&&s.abort.length)?"":"下記のいずれか"}`);
   ((s.abort&&s.abort.length)?s.abort:[
@@ -1989,7 +2103,7 @@ function stopRulesBlock(o){
   ]).forEach(p=>L.push(`  - ${p}`));
   L.push("");
   L.push(`停止したら「どの条件で止まったか」を必ず記録する。`);
-  L.push(`戻し先: ${s.escalate||"（要設定：戻し先が無いと詰まったまま消費し続ける）"}`);
+  L.push(`戻し先: ${s.escalate||(PROF&&PROF.escalate)||"（要設定：戻し先が無いと詰まったまま消費し続ける）"}`);
   L.push("");
   L.push("### 人間の承認が必要な操作（自動実行しない）");
   L.push("main へのマージ / 本番環境への反映 / 外部への送信 / ファイル・ブランチの削除 / 依存パッケージの追加");
@@ -2042,10 +2156,11 @@ function toSkillMd(o){
   L.push("---");
   L.push(`出典: ${o.source}${o.url?" — "+o.url:""}`);
   L.push(`書き出し: DI Loop Library / ${new Date().toLocaleDateString("ja-JP")}`);
-  return L.join("\n");
+  // 案件プロファイルがあれば前提を差し込み、汎用コマンドを置き換える
+  return withProfile(L.join("\n"));
 }
 // 提案書・仕様書向け Markdown
-function toMarkdownDoc(o){
+function toMarkdownDoc(o, opts){
   const L=[`# ${o.title}`,""];
   L.push(`| 項目 | 内容 |`,`|---|---|`);
   L.push(`| 出典 | ${o.source} |`);
@@ -2063,7 +2178,8 @@ function toMarkdownDoc(o){
   L.push(...VERIFY_BLOCK); L.push("");
   if(o.prompt){ L.push("## 起動プロンプト"); L.push("```text"); L.push(o.prompt); L.push("```"); L.push(""); }
   if(o.url) L.push(`出典: ${o.url}`);
-  return L.join("\n");
+  // まとめ出力では前提ブロックを先頭に1回だけ置くため、個別には付けない
+  return (opts&&opts.profile===false) ? applyProfileCmds(L.join("\n")) : withProfile(L.join("\n"));
 }
 // お気に入りID（"ff:slug" 等）から元ループを引き、正規化して返す
 function resolveFavorite(id){
@@ -2084,9 +2200,10 @@ function exportFavoriteFiles(kind){
   if(kind==="md"){
     const now=new Date().toLocaleDateString("ja-JP");
     const L=[`# AIエージェントループ 導入セット`,`生成日: ${now} / ${objs.length}件`,"",
-             "> 各ループは「完了条件を満たすまで繰り返す」設計です。","",
-             "---",""];
-    objs.forEach((o,i)=>{ L.push(toMarkdownDoc(o).replace(/^# /, `## [${i+1}] `)); L.push(""); L.push("---"); L.push(""); });
+             "> 各ループは「完了条件を満たすまで繰り返す」設計です。",""];
+    if(profActive()) L.push(...profileBlock());
+    L.push("---","");
+    objs.forEach((o,i)=>{ L.push(toMarkdownDoc(o,{profile:false}).replace(/^# /, `## [${i+1}] `)); L.push(""); L.push("---"); L.push(""); });
     downloadFile(`loop-set-${objs.length}件.md`, L.join("\n"), "text/markdown");
     toast(`${objs.length}件を1つのMarkdownにまとめました`);
     return;
@@ -2096,6 +2213,231 @@ function exportFavoriteFiles(kind){
     downloadFile(`${safeName(o.title)}.SKILL.md`, toSkillMd(o), "text/markdown");
   }, i*250));
   toast(`${objs.length}件のSKILL.mdを保存します（.claude/skills/ に配置）`);
+}
+
+/* ========= 案件プロファイル =========
+   「どのエージェントで・どの言語で・どのコマンドで回すか」を1か所に置き、
+   書き出し（SKILL.md / .md / 連結手順 / カスタマイズ版）に反映する。
+   保存は localStorage のみ。サーバーには送らない。 */
+const PROF_KEY="di-loop-profile";
+const PROF_FIELDS=["name","agent","stack","ci","test","build","lint","branch","budget","escalate"];
+let PROF={};      // 上記フィールド
+let PROF_HIDE=false;  // 合わないループを隠すか
+
+function loadProfile(){
+  try{
+    const raw=localStorage.getItem(PROF_KEY);
+    const o=raw?JSON.parse(raw):{};
+    PROF={}; PROF_FIELDS.forEach(k=>{ PROF[k]=typeof o[k]==="string"?o[k]:""; });
+    PROF_HIDE=!!o.hide;
+  }catch(e){ PROF={}; PROF_FIELDS.forEach(k=>PROF[k]=""); PROF_HIDE=false; }
+}
+function saveProfile(){
+  try{ localStorage.setItem(PROF_KEY, JSON.stringify(Object.assign({hide:PROF_HIDE}, PROF))); }catch(e){}
+}
+const profActive=()=>PROF_FIELDS.some(k=>(PROF[k]||"").trim()!=="");
+
+const AGENT_LABEL={"claude-code":"Claude Code",codex:"Codex",cursor:"Cursor",other:"その他"};
+const STACK_LABEL={node:"JavaScript / TypeScript",python:"Python",go:"Go",php:"PHP",ruby:"Ruby",other:"その他"};
+const CI_LABEL={"github-actions":"GitHub Actions","gitlab-ci":"GitLab CI",circleci:"CircleCI",none:"CI なし"};
+
+// 書き出しに差し込む「この案件の前提」
+function profileBlock(){
+  if(!profActive()) return [];
+  const L=["## この案件の前提（プロファイル）",""];
+  L.push("| 項目 | 値 |","|---|---|");
+  if(PROF.name)   L.push(`| 案件 | ${PROF.name} |`);
+  if(PROF.agent)  L.push(`| エージェント | ${AGENT_LABEL[PROF.agent]||PROF.agent} |`);
+  if(PROF.stack)  L.push(`| 言語・スタック | ${STACK_LABEL[PROF.stack]||PROF.stack} |`);
+  if(PROF.ci)     L.push(`| CI | ${CI_LABEL[PROF.ci]||PROF.ci} |`);
+  if(PROF.test)   L.push(`| テスト | \`${PROF.test}\` |`);
+  if(PROF.build)  L.push(`| ビルド | \`${PROF.build}\` |`);
+  if(PROF.lint)   L.push(`| lint・型チェック | \`${PROF.lint}\` |`);
+  if(PROF.branch) L.push(`| ブランチ運用 | ${PROF.branch} |`);
+  L.push("");
+  if(PROF.test||PROF.build||PROF.lint)
+    L.push("> 本文中の汎用コマンドは、上記の値に置き換え済みです。置換漏れがないか最初の1回だけ目視で確認してください。","");
+  return L;
+}
+
+// 汎用コマンドを案件のコマンドに置き換える
+const CMD_RULES=[
+  ["test",  /(?:npm|pnpm|yarn|bun)\s+(?:run\s+)?test\b|npx\s+(?:jest|vitest)\b|pytest\b|go\s+test\b|bundle\s+exec\s+rspec\b|composer\s+test\b/g],
+  ["build", /(?:npm|pnpm|yarn|bun)\s+run\s+build\b|(?:pnpm|yarn)\s+build\b|go\s+build\b/g],
+  ["lint",  /(?:npm|pnpm|yarn)\s+run\s+(?:lint|typecheck|type-check)\b|ruff\s+check\b|tsc\s+--noEmit\b/g],
+];
+function applyProfileCmds(text){
+  let s=String(text==null?"":text);
+  CMD_RULES.forEach(([key,re])=>{
+    const to=(PROF[key]||"").trim();
+    if(!to) return;
+    s=s.replace(re, m => m===to ? m : to);
+  });
+  return s;
+}
+// 書き出し用：前提ブロックを付けてコマンドを置換する
+function withProfile(text){
+  const head=profileBlock();
+  const body=applyProfileCmds(text);
+  if(!head.length) return body;
+  // 先頭の見出し行（# …）の直後に差し込む
+  const lines=body.split("\n");
+  const i=lines.findIndex(l=>l.startsWith("# "));
+  if(i<0) return head.join("\n")+"\n"+body;
+  lines.splice(i+1, 0, "", ...head);
+  return lines.join("\n");
+}
+
+/* ---- 相性チェック（合わないループの検出） ---- */
+const STACK_SIG={
+  node  :/(npm |pnpm |yarn |bun |npx |node_modules|package\.json|tsconfig|eslint|vitest|jest\b|typescript)/i,
+  python:/(pytest|pip install|poetry |requirements\.txt|ruff |mypy|virtualenv|\bpython\b)/i,
+  go    :/(go test|go build|go\.mod|gofmt|golangci)/i,
+  php   :/(composer |phpunit|laravel|\bphp\b)/i,
+  ruby  :/(bundle exec|rspec|Gemfile|rubocop|\brails\b)/i,
+};
+const CLAUDE_SIG=/(claude code|\/goal\b|\/loop\b|\/schedule\b|\.claude\/|subagent|サブエージェント)/i;
+const CI_SIG=/(github actions|gitlab ci|circleci|\bci\b|workflow|パイプライン|ワークフロー)/i;
+
+// ループ本文から判定用のテキストを作る（結果はキャッシュ）
+function loopBlob(l){
+  if(l._blob) return l._blob;
+  const parts=[l.title,l.titleJa,l.description,l.descriptionJa,l.goal,
+    l.exitCondition,l.exitConditionJa,l.trigger,l.triggerJa,l.topic,
+    l.kickoffPrompt,l.prompt,l.commandLabel,(l.keywords||[]).join(" ")];
+  ["steps","fields","agents","tactics","guardrails","gates"].forEach(k=>{
+    if(l[k]) { try{ parts.push(JSON.stringify(l[k])); }catch(e){} }
+  });
+  return (l._blob=parts.filter(Boolean).join(" "));
+}
+// 返り値: { ok, reasons[] }
+function profileFit(blob){
+  const reasons=[];
+  if(!profActive()) return { ok:true, reasons };
+  const t=String(blob||"");
+  if(PROF.stack && PROF.stack!=="other" && STACK_SIG[PROF.stack]){
+    const others=Object.keys(STACK_SIG).filter(k=>k!==PROF.stack && STACK_SIG[k].test(t));
+    if(others.length && !STACK_SIG[PROF.stack].test(t))
+      reasons.push(`${others.map(k=>STACK_LABEL[k]).join("・")} 前提の手順が含まれる（この案件は ${STACK_LABEL[PROF.stack]}）`);
+  }
+  if(PROF.agent && PROF.agent!=="claude-code" && CLAUDE_SIG.test(t))
+    reasons.push(`Claude Code 固有のコマンド・機能を前提にしている（この案件は ${AGENT_LABEL[PROF.agent]||PROF.agent}）`);
+  if(PROF.ci==="none" && CI_SIG.test(t))
+    reasons.push("CI がある前提の手順（この案件は CI なし）");
+  return { ok:reasons.length===0, reasons };
+}
+// 一覧から合わないループを隠す
+function profFilter(loops){
+  if(!PROF_HIDE || !profActive()) return loops;
+  return loops.filter(l=>profileFit(loopBlob(l)).ok);
+}
+// 隠れる件数（全ソース横断）
+function profUnfitCount(){
+  if(!profActive()) return 0;
+  let n=0;
+  const add=(arr,blob)=>{ (arr||[]).forEach(l=>{ if(!profileFit(blob(l)).ok) n++; }); };
+  if(DATA&&DATA.loops) add(DATA.loops, l=>l._search||loopBlob(l));
+  [FF_DATA,EL_DATA,AW_DATA,ALH_DATA,ALE_DATA,LE_DATA].forEach(d=>{ if(d) add(d.loops, loopBlob); });
+  return n;
+}
+// 詳細モーダルを開く。案件プロファイルと食い違うときは先頭に注意書きを出す
+function showLoopOverlay(){
+  const ov=$("#overlay"); if(!ov) return;
+  const body=ov.querySelector(".m-body");
+  if(body){
+    const old=body.querySelector(".prof-warn");
+    if(old) old.remove();
+    const blob=currentLoop ? (currentLoop._search||loopBlob(currentLoop)) : "";
+    const h=blob?profWarnHTML(blob):"";
+    if(h) body.insertAdjacentHTML("afterbegin", h);
+  }
+  ov.classList.add("show");
+}
+// 詳細モーダル用の注意書き
+function profWarnHTML(blob){
+  const f=profileFit(blob);
+  if(f.ok) return "";
+  return `<div class="prof-warn"><b>⚠️ 登録した案件プロファイルと食い違います</b>`+
+    f.reasons.map(r=>`・${esc(r)}`).join("<br>")+
+    `<br>使えないという意味ではなく、読み替えが要る箇所がある、という印です。</div>`;
+}
+
+/* ---- プロファイルの UI ---- */
+function renderProfBar(){
+  const bar=$("#profBar"); if(!bar) return;
+  if(!profActive()){ bar.style.display="none"; return; }
+  bar.style.display="";
+  const tags=[];
+  if(PROF.name)  tags.push(`<span class="prof-tag">🧭 <b>${esc(PROF.name)}</b></span>`);
+  if(PROF.agent) tags.push(`<span class="prof-tag">${esc(AGENT_LABEL[PROF.agent]||PROF.agent)}</span>`);
+  if(PROF.stack) tags.push(`<span class="prof-tag">${esc(STACK_LABEL[PROF.stack]||PROF.stack)}</span>`);
+  if(PROF.ci)    tags.push(`<span class="prof-tag">${esc(CI_LABEL[PROF.ci]||PROF.ci)}</span>`);
+  if(PROF.test)  tags.push(`<span class="prof-tag">テスト: ${esc(PROF.test)}</span>`);
+  $("#profSum").innerHTML=tags.join("");
+  const hb=$("#profHide"); if(hb) hb.checked=PROF_HIDE;
+  const cnt=$("#profHideCount");
+  if(cnt){ const n=profUnfitCount(); cnt.textContent=n?`（${n}件）`:"（0件）"; }
+}
+function renderProfPreview(){
+  const el=$("#profPreview"); if(!el) return;
+  if(!profActive()){ el.textContent="まだ何も登録されていません。埋めた項目だけが書き出しに反映されます。"; return; }
+  const sample="# 例\n\n1. `npm test` を実行し、失敗したテストを直す。\n2. `npm run build` が通ることを確認する。\n3. `npm run lint` の指摘をゼロにする。";
+  const L=[...profileBlock(), "### 置換の例", applyProfileCmds(sample)];
+  el.textContent=L.join("\n");
+}
+function refreshProfileEffects(){
+  renderProfBar();
+  if(typeof apply==="function" && DATA) apply();
+  [["#ffGrid",renderFFGrid],["#elGrid",renderELGrid],["#awGrid",renderAWGrid],
+   ["#alhGrid",renderALHGrid],["#aleGrid",renderALEGrid],["#leGrid",renderLEGrid]]
+    .forEach(([sel,fn])=>{ if($(sel)) { try{ fn(); }catch(e){} } });
+}
+function openProfile(){
+  PROF_FIELDS.forEach(k=>{ const el=$("#prof"+k.charAt(0).toUpperCase()+k.slice(1)); if(el) el.value=PROF[k]||""; });
+  renderProfPreview();
+  $("#profOverlay").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeProfile(){
+  $("#profOverlay").classList.remove("show");
+  document.body.style.overflow="";
+}
+function readProfileForm(){
+  PROF_FIELDS.forEach(k=>{
+    const el=$("#prof"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el) PROF[k]=String(el.value||"").trim();
+  });
+}
+function initProfile(){
+  loadProfile();
+  const open=()=>openProfile();
+  const hb=$("#hdProfile"); if(hb) hb.addEventListener("click", open);
+  const eb=$("#profEdit");  if(eb) eb.addEventListener("click", open);
+  const cl=$("#profClose"); if(cl) cl.addEventListener("click", closeProfile);
+  const ov=$("#profOverlay");
+  if(ov) ov.addEventListener("click", e=>{ if(e.target===ov) closeProfile(); });
+  PROF_FIELDS.forEach(k=>{
+    const el=$("#prof"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el) el.addEventListener("input", debounce(()=>{ readProfileForm(); renderProfPreview(); },200));
+  });
+  const sv=$("#profSave");
+  if(sv) sv.addEventListener("click", ()=>{
+    readProfileForm(); saveProfile(); refreshProfileEffects(); closeProfile();
+    toast(profActive()?"案件プロファイルを反映しました":"プロファイルは空のままです");
+  });
+  const cr=$("#profClear");
+  if(cr) cr.addEventListener("click", ()=>{
+    PROF_FIELDS.forEach(k=>PROF[k]=""); PROF_HIDE=false; saveProfile();
+    PROF_FIELDS.forEach(k=>{ const el=$("#prof"+k.charAt(0).toUpperCase()+k.slice(1)); if(el) el.value=""; });
+    renderProfPreview(); refreshProfileEffects();
+    toast("案件プロファイルを消去しました");
+  });
+  const th=$("#profHide");
+  if(th) th.addEventListener("change", e=>{
+    PROF_HIDE=!!e.target.checked; saveProfile(); refreshProfileEffects();
+    toast(PROF_HIDE?"合わないループを隠しました":"すべてのループを表示します");
+  });
+  renderProfBar();
 }
 
 /* ========= ループ連結（スタッキング） ========= */
@@ -2232,7 +2574,9 @@ function buildChain(){
   L.push("- [ ] 途中で止まった場合、どの段階のどの条件で止まったかが記録されているか");
   L.push(``,`---`,`連結元: ${objs.map(o=>`${o.title}（${o.source}）`).join(" / ")}`);
   L.push(`書き出し: DI Loop Library / ${new Date().toLocaleDateString("ja-JP")}`);
-  return { title, text:L.join("\n"), objs, mode };
+  const raw=L.join("\n");
+  // text=前提ブロック付き（表示・.md用） / raw=素のまま（SKILL.md に埋める用。二重掲載を避ける）
+  return { title, text:withProfile(raw), raw:applyProfileCmds(raw), objs, mode };
 }
 function renderChainOut(){
   const out=$("#chainOut"); if(!out) return;
@@ -2273,7 +2617,7 @@ function initChain(){
     const c=buildChain();
     const o={ slug:"chained-loop", title:c.title, desc:`${c.objs.length}本のループを${c.mode==="nested"?"入れ子":"直列"}でつないだ手順。`,
       when:"", steps:c.objs.map((x,i)=>`${i+1}. ${x.title}：${x.desc}`), exit:"連結した全ループが完了条件を満たす",
-      prompt:c.text, gates:[], guardrails:[], source:"DI Loop Library（連結）", url:"", category:"", type:"goal",
+      prompt:c.raw, gates:[], guardrails:[], source:"DI Loop Library（連結）", url:"", category:"", type:"goal",
       maxIterations:null, stop:{} };
     downloadFile(safeName(c.title)+".SKILL.md", toSkillMd(o), "text/markdown");
     toast("連結した SKILL.md を保存しました");
@@ -2366,7 +2710,7 @@ function openELModal(loop){
   $("#mCopy").addEventListener("click", e=>copyText(loop.kickoffPrompt||"", e.currentTarget));
   $("#mCust").innerHTML = buildCustPanel();
   initCustPanel(elTitle(loop), loop.kickoffPrompt||"", elDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -2418,6 +2762,7 @@ function renderAWGrid(){
   let loops=AW_DATA.loops;
   if(awCatFilter!=="all") loops=loops.filter(l=>l.category.slug===awCatFilter);
   if(awTypeFilter!=="all") loops=loops.filter(l=>l._type===awTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>awTitle(l).toLowerCase().includes(q)||awDesc(l).toLowerCase().includes(q)||
     l.title.toLowerCase().includes(q)||(l.kickoffPrompt||"").toLowerCase().includes(q));
   const catEl=$("#awCatChips");
@@ -2494,7 +2839,7 @@ function openAWModal(loop){
   $("#mCopy").addEventListener("click", e=>copyText(loop.kickoffPrompt||"", e.currentTarget));
   $("#mCust").innerHTML=buildCustPanel();
   initCustPanel(awTitle(loop), loop.kickoffPrompt||"", awDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -2547,6 +2892,7 @@ function renderALHGrid(){
   let loops=ALH_DATA.loops;
   if(alhCatFilter!=="all") loops=loops.filter(l=>l.category.slug===alhCatFilter);
   if(alhTypeFilter!=="all") loops=loops.filter(l=>l._type===alhTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>alhTitle(l).toLowerCase().includes(q)||alhDesc(l).toLowerCase().includes(q)||
     l.title.toLowerCase().includes(q)||(l.fields||[]).some(f=>(f.ja||"").toLowerCase().includes(q)||(f.en||"").toLowerCase().includes(q)));
   const catEl=$("#alhCatChips");
@@ -2646,7 +2992,7 @@ function openALHModal(loop){
   $("#mCopy").addEventListener("click", e=>copyText(alhPrompt(loop), e.currentTarget));
   $("#mCust").innerHTML=buildCustPanel();
   initCustPanel(alhTitle(loop), alhPrompt(loop), alhDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -2702,6 +3048,7 @@ function renderALEGrid(){
   let loops=ALE_DATA.loops;
   if(aleCatFilter!=="all") loops=loops.filter(l=>l.category.slug===aleCatFilter);
   if(aleTypeFilter!=="all") loops=loops.filter(l=>l._type===aleTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>aleTitle(l).toLowerCase().includes(q)||aleDesc(l).toLowerCase().includes(q)||
     l.title.toLowerCase().includes(q)||(l.agents||[]).some(a=>(a.role||"").toLowerCase().includes(q))||
     aleGates(l).some(g=>g.toLowerCase().includes(q)));
@@ -2825,7 +3172,7 @@ function openALEModal(loop){
   $("#mCopy").addEventListener("click", e=>copyText(alePrompt(loop), e.currentTarget));
   $("#mCust").innerHTML=buildCustPanel();
   initCustPanel(aleTitle(loop), alePrompt(loop), aleDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -2877,6 +3224,7 @@ function renderLEGrid(){
   let loops=LE_DATA.loops;
   if(leCatFilter!=="all") loops=loops.filter(l=>l.category.slug===leCatFilter);
   if(leTypeFilter!=="all") loops=loops.filter(l=>l._type===leTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>leTitle(l).toLowerCase().includes(q)||leDesc(l).toLowerCase().includes(q)||
     l.title.toLowerCase().includes(q)||(l.kickoffPrompt||"").toLowerCase().includes(q));
   const catEl=$("#leCatChips");
@@ -2958,7 +3306,7 @@ function openLEModal(loop){
   $("#mCopy").addEventListener("click", e=>copyText(loop.kickoffPrompt||"", e.currentTarget));
   $("#mCust").innerHTML=buildCustPanel();
   initCustPanel(leTitle(loop), loop.kickoffPrompt||"", leDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -2991,6 +3339,7 @@ function renderFFGrid(){
   let loops=FF_DATA.loops;
   if(ffCatFilter!=="all") loops=loops.filter(l=>l.category.slug===ffCatFilter);
   if(ffTypeFilter!=="all") loops=loops.filter(l=>l._type===ffTypeFilter);
+  loops=profFilter(loops);
   if(q) loops=loops.filter(l=>
     ffTitle(l).toLowerCase().includes(q)||
     ffDesc(l).toLowerCase().includes(q)||
@@ -3111,7 +3460,7 @@ function openFFModal(loop){
   // カスタマイザーを右カラムに注入
   $("#mCust").innerHTML = buildCustPanel();
   initCustPanel(ffTitle(loop), loop.prompt||"", ffDesc(loop), loop.url||"");
-  $("#overlay").classList.add("show");
+  showLoopOverlay();
   document.body.style.overflow="hidden";
 }
 
@@ -3436,7 +3785,9 @@ function initCustPanel(title, basePrompt, description, sourceUrl){
     lines.push(`④ アイドルコスト(idle cost): 何も生まなかったサイクルの消費。`);
     lines.push(`   スケジューラと発見面のミスマッチの直接コスト。`);
 
-    const output=lines.join("\n");
+    // 案件プロファイルがあれば前提を差し込み、汎用コマンドを置き換える
+    const rawOutput=applyProfileCmds(lines.join("\n"));  // SKILL.md に埋める用（前提の二重掲載を避ける）
+    const output=withProfile(lines.join("\n"));
     outEl.textContent=output;
     preview.style.display="";
     copyBtn.onclick=()=>copyText(output, copyBtn);
@@ -3450,7 +3801,7 @@ function initCustPanel(title, basePrompt, description, sourceUrl){
       when: timing||"",
       steps: [],           // 本文に手順を内包しているため空
       exit: accept||"",
-      prompt: output,      // 生成物そのものを起動プロンプトにする
+      prompt: rawOutput,   // 生成物そのものを起動プロンプトにする
       gates: accept?accept.split(/\r?\n/).map(s=>s.replace(/^[\s・\-*▸]+/,"").trim()).filter(Boolean):[],
       guardrails: risk?[risk]:[],
       source: "DI Loop Library（カスタマイザーで生成）",
@@ -3516,6 +3867,7 @@ function initFF(){
 
 /* ========= 起動 ========= */
 initTheme();
+initProfile();
 load();
 loadFF();
 initFF();
