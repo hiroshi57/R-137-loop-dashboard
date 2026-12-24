@@ -68,7 +68,8 @@ async function main(){
   ]);
   // 外部6ソースも名前解決に使う（DI以外のループIDを「不明」にしないため）
   const EXT = [["FF","ff_catalog.json"],["EL","el_catalog.json"],["LE","le_catalog.json"],
-               ["ALH","alh_catalog.json"],["ALE","ale_catalog.json"],["AW","aw_catalog.json"]];
+               ["ALH","alh_catalog.json"],["ALE","ale_catalog.json"],["AW","aw_catalog.json"],
+               ["AL","al_catalog.json"],["MK","mk_catalog.json"]];
   const extCatalogs = await Promise.all(
     EXT.map(([,f])=>fetch("./"+f).then(r=>r.json()).catch(()=>null)));
 

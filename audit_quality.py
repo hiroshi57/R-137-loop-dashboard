@@ -10,6 +10,8 @@ SOURCES = [
     ('ALH', 'alh_catalog.json'),
     ('ALE', 'ale_catalog.json'),
     ('AW ', 'aw_catalog.json'),
+    ('AL ', 'al_catalog.json'),
+    ('MK ', 'mk_catalog.json'),
 ]
 TYPES = {'turn', 'goal', 'time', 'proactive'}
 issues = []
@@ -91,7 +93,7 @@ print(f'OK  DI  loops_1000.json      {len(dl):>4}本 （日本語原本）')
 
 print('-' * 62)
 tot = sum(len(json.load(open(p, encoding='utf-8'))['loops']) for _, p in SOURCES) + len(dl)
-print(f' 合計 {tot} 本 / 7ソース')
+print(f' 合計 {tot} 本 / {len(SOURCES) + 1}ソース')
 # スキル用の索引が最新かを確認する（カタログを更新したのに索引が古いと提案に反映されない）
 IDX = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    '.claude', 'skills', 'loop-advisor', 'loops_index.jsonl')

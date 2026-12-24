@@ -81,3 +81,21 @@ SOFTWARE.
      - https://github.com/snarktank/ralph                        (License: MIT)
    Attribution: invincible04 / snarktank (Ralph original prompt)
 ----------------------------------------
+
+----------------------------------------
+9. Awesome Loops (AL Loops, 221 loops + Japanese translations as derivative work)
+   Source: https://github.com/parsakhaz/awesome-loops
+   License: MIT
+   Attribution: parsakhaz/awesome-loops contributors
+   Note: Each entry credits its own upstream author via the `author` and
+         `source_url` fields (X posts, YouTube, Anthropic research, and others).
+         Those per-entry credits are preserved in al_catalog.json and shown in the UI.
+----------------------------------------
+
+----------------------------------------
+10. Marketing Loops (MK Loops, 61 loops + Japanese translations as derivative work)
+    Source: https://github.com/coreyhaines31/marketingskills
+    Path:   skills/marketing-loops/references/loop-catalog.md
+    License: MIT
+    Attribution: Corey Haines / marketingskills contributors
+----------------------------------------

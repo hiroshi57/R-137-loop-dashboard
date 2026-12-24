@@ -448,6 +448,11 @@
   #alhSection{display:none}
   #aleSection{display:none}
   #leSection{display:none}
+  #alSection{display:none}
+  #mkSection{display:none}
+  /* AL: 野心度バッジ */
+  .amb-chip{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+    border:1px solid var(--line2);color:var(--sub);background:var(--surface2)}
   /* ALE: 役割分担バッジ */
   .role-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
     padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
@@ -618,6 +623,8 @@
     <button class="src-tab" data-src="alh" id="tabALH">🧩 ALH ループ <span id="alhTabCount">（読込中…）</span></button>
     <button class="src-tab" data-src="ale" id="tabALE">📐 ALE ループ <span id="aleTabCount">（読込中…）</span></button>
     <button class="src-tab" data-src="le" id="tabLE">🎓 LE ループ <span id="leTabCount">（読込中…）</span></button>
+    <button class="src-tab" data-src="al" id="tabAL">🚀 AL ループ <span id="alTabCount">（読込中…）</span></button>
+    <button class="src-tab" data-src="mk" id="tabMK">📈 MK ループ <span id="mkTabCount">（読込中…）</span></button>
   </div>
 
   <!-- 案件プロファイル（設定済みのときだけ出る） -->
@@ -773,6 +780,54 @@
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center" id="awTypeChips"></div>
     <div class="grid" id="awGrid"></div>
   </div><!-- /awSection -->
+
+  <div id="alSection">
+    <div class="eyebrow">AL LOOP LIBRARY — Awesome Loops</div>
+    <div style="font-size:11px;color:var(--faint);margin:-6px 0 14px">
+      出典 <a href="https://github.com/parsakhaz/awesome-loops" target="_blank" rel="noopener" style="color:var(--primary)">parsakhaz/awesome-loops</a>
+      — <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" style="color:var(--primary)">MIT</a>。X・YouTube・Anthropic 由来の実践ループ集で、各ループに<strong>検証者（verifier）</strong>と<strong>実際に出た成果</strong>が付く（日本語訳はDIによる二次的著作物）。
+    </div>
+    <div class="ff-kpi-strip" id="alKpis">
+      <div class="kpi"><div class="v" id="alKpiCount">—</div><div class="l">ループ総数</div></div>
+      <div class="kpi"><div class="v" id="alKpiCats">—</div><div class="l">カテゴリ</div></div>
+      <div class="kpi"><div class="v" id="alKpiFiltered">—</div><div class="l">絞り込み結果</div></div>
+    </div>
+    <div class="ff-filters-row" id="alFiltersRow">
+      <div class="search-box" style="flex:1;min-width:220px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="alQ" type="search" placeholder="タイトル / 説明 / プロンプトで検索" autocomplete="off">
+        <button class="search-clear" id="alQClear" aria-label="検索クリア">✕</button>
+      </div>
+      <span class="ff-result-count">該当 <b id="alCount">—</b> 件</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="alCatChips"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center" id="alTypeChips"></div>
+    <div class="grid" id="alGrid"></div>
+  </div><!-- /alSection -->
+
+  <div id="mkSection">
+    <div class="eyebrow">MK LOOP LIBRARY — Marketing Loops</div>
+    <div style="font-size:11px;color:var(--faint);margin:-6px 0 14px">
+      出典 <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener" style="color:var(--primary)">coreyhaines31/marketingskills</a>
+      — <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" style="color:var(--primary)">MIT</a>。SEO・広告・PR・CRM・レベニューのマーケ運用ループ。<strong>全61本に停止条件（Stop）が付く</strong>（日本語訳はDIによる二次的著作物）。
+    </div>
+    <div class="ff-kpi-strip" id="mkKpis">
+      <div class="kpi"><div class="v" id="mkKpiCount">—</div><div class="l">ループ総数</div></div>
+      <div class="kpi"><div class="v" id="mkKpiCats">—</div><div class="l">分野</div></div>
+      <div class="kpi"><div class="v" id="mkKpiFiltered">—</div><div class="l">絞り込み結果</div></div>
+    </div>
+    <div class="ff-filters-row" id="mkFiltersRow">
+      <div class="search-box" style="flex:1;min-width:220px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="mkQ" type="search" placeholder="タイトル / 目的 / 手順で検索" autocomplete="off">
+        <button class="search-clear" id="mkQClear" aria-label="検索クリア">✕</button>
+      </div>
+      <span class="ff-result-count">該当 <b id="mkCount">—</b> 件</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="mkCatChips"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center" id="mkTypeChips"></div>
+    <div class="grid" id="mkGrid"></div>
+  </div><!-- /mkSection -->
 
   <!-- ALH ループセクション（Agent Loop Hub） -->
   <div id="alhSection">
@@ -1868,7 +1923,7 @@ let source = "di";
 function switchSource(s){
   source=s;
   document.querySelectorAll(".src-tab").forEach(b=>b.classList.toggle("on",b.dataset.src===s));
-  const di=$("#diSection"), ff=$("#ffSection"), el=$("#elSection"), aw=$("#awSection"), alh=$("#alhSection"), ale=$("#aleSection"), le=$("#leSection");
+  const di=$("#diSection"), ff=$("#ffSection"), el=$("#elSection"), aw=$("#awSection"), alh=$("#alhSection"), ale=$("#aleSection"), le=$("#leSection"), al=$("#alSection"), mk=$("#mkSection");
   if(di) di.style.display=s==="di"?"block":"none";
   if(ff) ff.style.display=s==="ff"?"block":"none";
   if(el) el.style.display=s==="el"?"block":"none";
@@ -1876,12 +1931,16 @@ function switchSource(s){
   if(alh) alh.style.display=s==="alh"?"block":"none";
   if(ale) ale.style.display=s==="ale"?"block":"none";
   if(le) le.style.display=s==="le"?"block":"none";
+  if(al) al.style.display=s==="al"?"block":"none";
+  if(mk) mk.style.display=s==="mk"?"block":"none";
   if(s==="ff" && FF_DATA) renderFFGrid();
   if(s==="el" && EL_DATA) renderELGrid();
   if(s==="aw" && AW_DATA) renderAWGrid();
   if(s==="alh" && ALH_DATA) renderALHGrid();
   if(s==="ale" && ALE_DATA) renderALEGrid();
   if(s==="le" && LE_DATA) renderLEGrid();
+  if(s==="al" && AL_DATA) renderALGrid();
+  if(s==="mk" && MK_DATA) renderMKGrid();
 }
 
 /* ========= EL ループ（loops.elorm.xyz） ========= */
@@ -2065,6 +2124,16 @@ function normalizeLoop(l){
     o.prompt=alePrompt(l); o.category=l.category.labelJa||l.category.label; }
   else if(l._aw){ o.source="Awesome Agent Loops (AW)"; o.title=awTitle(l); o.desc=awDesc(l);
     o.when=l.commandLabel||""; o.prompt=l.kickoffPrompt||""; o.category=l.category.labelJa||l.category.label; }
+  else if(l._al){ o.source="Awesome Loops (AL)"; o.title=alTitle(l); o.desc=alDesc(l);
+    o.exit=alExit(l); o.prompt=l.kickoffPrompt||""; o.category=l.category.labelJa||l.category.label;
+    // AL は検証者（verifier）を完了条件に持ち、outcome は実績なので守ることに回す
+    o.gates=alExit(l)?[alExit(l)]:[];
+    if(l.outcome) o.guardrails=["実績: "+l.outcome]; }
+  else if(l._mk){ o.source="Marketing Loops (MK)"; o.title=mkTitle(l); o.desc=mkDesc(l);
+    o.when=[l.cadence,mkTrig(l)].filter(Boolean).join(" ／ "); o.exit=mkExit(l);
+    o.steps=(l.steps||[]).map(String); o.prompt=mkPrompt(l);
+    o.category=l.category.labelJa||l.category.label;
+    if(l.verification) o.gates=[l.verification]; }
   else if(l._le){ o.source="Loop Engineering Prompts (LE)"; o.title=leTitle(l); o.desc=leDesc(l);
     o.when=l.topic||""; o.prompt=l.kickoffPrompt||""; o.category=l.category.labelJa||l.category.label; }
   else { // DI
@@ -2187,7 +2256,7 @@ function resolveFavorite(id){
   const p=s.indexOf(":");
   if(p<0){ const l=DATA&&DATA.loops.find(x=>x.id===s); return l?normalizeLoop(l):null; }
   const src=s.substring(0,p), slug=s.substring(p+1);
-  const M={ff:FF_DATA, el:EL_DATA, aw:AW_DATA, alh:ALH_DATA, ale:ALE_DATA, le:LE_DATA};
+  const M={ff:FF_DATA, el:EL_DATA, aw:AW_DATA, alh:ALH_DATA, ale:ALE_DATA, le:LE_DATA, al:AL_DATA, mk:MK_DATA};
   const d=M[src]; if(!d||!d._bySlug) return null;
   const l=d._bySlug[slug]; if(!l) return null;
   const flag={}; flag["_"+src]=true;
@@ -2337,7 +2406,7 @@ function profUnfitCount(){
   let n=0;
   const add=(arr,blob)=>{ (arr||[]).forEach(l=>{ if(!profileFit(blob(l)).ok) n++; }); };
   if(DATA&&DATA.loops) add(DATA.loops, l=>l._search||loopBlob(l));
-  [FF_DATA,EL_DATA,AW_DATA,ALH_DATA,ALE_DATA,LE_DATA].forEach(d=>{ if(d) add(d.loops, loopBlob); });
+  [FF_DATA,EL_DATA,AW_DATA,ALH_DATA,ALE_DATA,LE_DATA,AL_DATA,MK_DATA].forEach(d=>{ if(d) add(d.loops, loopBlob); });
   return n;
 }
 // 詳細モーダルを開く。案件プロファイルと食い違うときは先頭に注意書きを出す
@@ -2389,7 +2458,8 @@ function refreshProfileEffects(){
   renderProfBar();
   if(typeof apply==="function" && DATA) apply();
   [["#ffGrid",renderFFGrid],["#elGrid",renderELGrid],["#awGrid",renderAWGrid],
-   ["#alhGrid",renderALHGrid],["#aleGrid",renderALEGrid],["#leGrid",renderLEGrid]]
+   ["#alhGrid",renderALHGrid],["#aleGrid",renderALEGrid],["#leGrid",renderLEGrid],
+   ["#alGrid",renderALGrid],["#mkGrid",renderMKGrid]]
     .forEach(([sel,fn])=>{ if($(sel)) { try{ fn(); }catch(e){} } });
 }
 function openProfile(){
@@ -3332,6 +3402,293 @@ function initLE(){
     const clr=$("#leQClear"); if(clr) clr.addEventListener("click",()=>{q.value="";leSearchQ="";renderLEGrid();}); }
 }
 
+/* ========= AL ループ（Awesome Loops / MIT） ========= */
+let AL_DATA=null, alCatFilter="all", alTypeFilter="all", alSearchQ="";
+const AL_CAT_COLORS={"超大型プロンプト":"#5A38C9","性能最適化":"#D8442B","アーキテクチャ整理":"#2B4BD8",
+  "検証とセキュリティ":"#DC2F55","自律研究・科学":"#0E8A5F","出荷とCI":"#0E7FA8","グロース・業務":"#C77A12"};
+const alTitle=l=>l.titleJa||l.title;
+const alDesc =l=>l.descriptionJa||l.description||"";
+const alExit =l=>l.exitConditionJa||l.exitCondition||"";
+const alColor=c=>AL_CAT_COLORS[c.labelJa||c.label]||"#666";
+
+function loadAL(){
+  fetch("al_catalog.json").then(r=>r.json()).then(d=>{
+    AL_DATA=d; AL_DATA._bySlug={};
+    d.loops.forEach(l=>{ l._type=l.triggerType; AL_DATA._bySlug[l.slug]=l; });
+    AL_DATA.catList=d.categories.map(c=>({slug:c.slug,label:c.labelJa||c.label}));
+    const t=$("#alTabCount"); if(t) t.textContent="("+d.loops.length+")";
+    const kc=$("#alKpiCount"); if(kc) kc.textContent=d.loops.length;
+    const kcat=$("#alKpiCats"); if(kcat) kcat.textContent=AL_DATA.catList.length;
+    if(source==="al") renderALGrid();
+  }).catch(()=>{ const t=$("#alTabCount"); if(t) t.textContent="(読込失敗)"; });
+}
+
+function renderALGrid(){
+  if(!AL_DATA) return;
+  const q=alSearchQ.toLowerCase().trim();
+  let loops=AL_DATA.loops;
+  if(alCatFilter!=="all") loops=loops.filter(l=>l.category.slug===alCatFilter);
+  if(alTypeFilter!=="all") loops=loops.filter(l=>l._type===alTypeFilter);
+  loops=profFilter(loops);
+  if(q) loops=loops.filter(l=>alTitle(l).toLowerCase().includes(q)||alDesc(l).toLowerCase().includes(q)||
+    l.title.toLowerCase().includes(q)||(l.kickoffPrompt||"").toLowerCase().includes(q)||
+    (l.keywords||[]).some(k=>k.toLowerCase().includes(q)));
+  const catEl=$("#alCatChips");
+  if(catEl){
+    const all=`<button class="ff-chip${alCatFilter==="all"?" on":""}" data-alcat="all">すべて (${AL_DATA.loops.length})</button>`;
+    catEl.innerHTML=all+AL_DATA.catList.map(c=>{
+      const n=AL_DATA.loops.filter(l=>l.category.slug===c.slug).length;
+      return `<button class="ff-chip${alCatFilter===c.slug?" on":""}" data-alcat="${esc(c.slug)}">${esc(c.label)} (${n})</button>`;
+    }).join("");
+  }
+  const typeEl=$("#alTypeChips");
+  if(typeEl){
+    const all=`<button class="ff-chip${alTypeFilter==="all"?" on":""}" data-altype="all">全タイプ</button>`;
+    typeEl.innerHTML=all+LOOP_TYPE_ORDER.map(t=>{
+      const n=AL_DATA.loops.filter(l=>l._type===t).length; if(!n) return "";
+      return `<button class="ff-chip${alTypeFilter===t?" on":""}" data-altype="${t}" title="${esc(typeInfo(t).note)}">${typeInfo(t).icon} ${esc(typeInfo(t).label)} (${n})</button>`;
+    }).join("");
+  }
+  const cnt=$("#alCount"); if(cnt) cnt.textContent=loops.length;
+  const kf=$("#alKpiFiltered"); if(kf) kf.textContent=loops.length;
+  const grid=$("#alGrid"); if(!grid) return;
+  grid.innerHTML=loops.length?loops.map(alCardHTML).join(""):'<div class="empty"><b>該当するALループがありません</b></div>';
+}
+
+function alCardHTML(l){
+  const color=alColor(l.category), d0=alDesc(l);
+  const isFav=favorites.has("al:"+l.slug);
+  return `<article class="card">
+    <div class="badges">
+      <span class="badge cat" style="border-left:3px solid ${color}">${esc(l.category.labelJa||l.category.label)}</span>
+      <span class="badge type" title="${esc(typeInfo(l._type).note)}">${typeInfo(l._type).icon} ${esc(typeInfo(l._type).label)}</span>
+      ${l.ambitionJa?`<span class="amb-chip" title="野心度">${esc(l.ambitionJa)}</span>`:""}
+    </div>
+    <h4>${esc(alTitle(l))}</h4>
+    <div class="goal">${esc(d0.substring(0,130))}${d0.length>130?"...":""}</div>
+    <div class="strat">完了条件：${esc(alExit(l).substring(0,110))}${alExit(l).length>110?"...":""}</div>
+    <div class="card-foot">
+      <span class="agents">${esc((l.runtimes||[]).slice(0,2).join(" / "))}</span>
+      <button class="btn fav-btn${isFav?" on":""}" data-fav="al:${esc(l.slug)}" title="お気に入り">★</button>
+      <button class="btn" data-alview="${esc(l.slug)}">詳細</button>
+      <button class="btn primary" data-alcopy="${esc(l.slug)}">Copy</button>
+    </div>
+  </article>`;
+}
+
+function openALModal(loop){
+  currentLoop={_al:true,...loop};
+  trackEvent("loop_view", { loopId: loop.slug, src: "AL" });
+  const color=alColor(loop.category);
+  $("#mBadges").innerHTML=`
+    <span class="badge cat" style="border-left:3px solid ${color}">${esc(loop.category.labelJa||loop.category.label)}</span>
+    <span class="badge type" title="${esc(typeInfo(loop._type).note)}">${typeInfo(loop._type).icon} ${esc(typeInfo(loop._type).label)}</span>
+    <span class="badge trg" style="background:none;border:1px solid var(--line2);color:var(--sub)">AL #${loop.number}</span>
+    ${loop.ambitionJa?`<span class="amb-chip">野心度: ${esc(loop.ambitionJa)}</span>`:""}`;
+  $("#mTitle").textContent=alTitle(loop);
+  const srcLink=loop.url?`<div class="m-sec"><b class="lbl">出典</b><a href="${esc(loop.url)}" target="_blank" rel="noopener" style="color:var(--primary);font-size:12px;word-break:break-all">${esc(loop.url)}</a></div>`:"";
+  const outcome=loop.outcome?`<div class="m-sec"><b class="lbl">実際に出た成果 <span class="lbl-note">＝このループが生んだ結果（原文）</span></b><p style="color:var(--sub);font-size:13px;line-height:1.7">${esc(loop.outcome)}</p></div>`:"";
+  $("#mBody").innerHTML=`
+    <div class="m-sec tldr">
+      <div class="tldr-lead"><b class="lbl">このループがすること</b><p>${esc(alDesc(loop))}</p></div>
+      <div class="tldr-meta">
+        <div class="tm"><b>ループタイプ</b><span>${typeInfo(loop._type).icon} ${esc(typeInfo(loop._type).label)}</span></div>
+        <div class="tm"><b>対応ランタイム</b><span>${esc((loop.runtimes||[]).join(" / ")||"—")}</span></div>
+        <div class="tm"><b>ライセンス</b><span>MIT</span></div>
+      </div>
+    </div>
+    ${loopGraphBlock([{label:"プロンプト投入",sub:""},{label:"エージェントが実行",sub:""},{label:"検証者が判定",sub:"verifier"},{label:"完了条件を満たすまで反復",sub:""}])}
+    <div class="m-sec"><b class="lbl">完了条件（検証者が見るもの）</b><p style="font-size:13px;line-height:1.8">${esc(alExit(loop))}</p></div>
+    ${outcome}
+    <div class="m-sec">
+      <div class="prompt-head"><b>起動プロンプト（そのままコピーして使う）</b><button class="btn primary" id="mCopy">Copy</button></div>
+      <pre class="prompt" id="mPrompt"></pre>
+    </div>
+    <div class="m-sec"><b class="lbl">補足（原文）</b><p style="color:var(--sub);font-size:13px;line-height:1.7">${esc(loop.description||"")}</p></div>
+    ${srcLink}`;
+  $("#mPrompt").textContent=loop.kickoffPrompt||"";
+  $("#mCopy").addEventListener("click", e=>copyText(loop.kickoffPrompt||"", e.currentTarget));
+  $("#mCust").innerHTML=buildCustPanel();
+  initCustPanel(alTitle(loop), loop.kickoffPrompt||"", alDesc(loop), loop.url||"");
+  showLoopOverlay();
+  document.body.style.overflow="hidden";
+}
+
+function initAL(){
+  const grid=$("#alGrid");
+  if(grid) grid.addEventListener("click", e=>{
+    const fv=e.target.closest("[data-fav]");
+    if(fv){ const id=fv.dataset.fav;
+      if(favorites.has(id)){favorites.delete(id);fv.classList.remove("on");}else{favorites.add(id);fv.classList.add("on");}
+      updateFavBar(); return; }
+    const vw=e.target.closest("[data-alview]");
+    if(vw&&AL_DATA){ const l=AL_DATA._bySlug[vw.dataset.alview]; if(l) openALModal(l); return; }
+    const cp=e.target.closest("[data-alcopy]");
+    if(cp&&AL_DATA){ const l=AL_DATA._bySlug[cp.dataset.alcopy]; if(l) copyText(l.kickoffPrompt||alDesc(l), cp); }
+  });
+  const catEl=$("#alCatChips");
+  if(catEl) catEl.addEventListener("click",e=>{const c=e.target.closest("[data-alcat]"); if(c){alCatFilter=c.dataset.alcat;renderALGrid();}});
+  const typeEl=$("#alTypeChips");
+  if(typeEl) typeEl.addEventListener("click",e=>{const c=e.target.closest("[data-altype]"); if(c){alTypeFilter=c.dataset.altype;renderALGrid();}});
+  const q=$("#alQ");
+  if(q){ const d=debounce(()=>{alSearchQ=q.value;renderALGrid();},220);
+    q.addEventListener("input",d); q.addEventListener("search",d);
+    const clr=$("#alQClear"); if(clr) clr.addEventListener("click",()=>{q.value="";alSearchQ="";renderALGrid();}); }
+}
+
+/* ========= MK ループ（Marketing Loops / MIT） ========= */
+let MK_DATA=null, mkCatFilter="all", mkTypeFilter="all", mkSearchQ="";
+const MK_CAT_COLORS={"SEO・コンテンツ":"#0E8A5F","運用型広告":"#D8442B","PR・SNS・提携":"#D8266E",
+  "アウトバウンド":"#2B4BD8","アクティベーション":"#C77A12","リテンション":"#5A38C9",
+  "レベニュー":"#0E7FA8","紹介・アドボカシー":"#B0379B","運用・メタ":"#3A6FB0"};
+const mkTitle=l=>l.titleJa||l.title;
+const mkDesc =l=>l.descriptionJa||l.description||"";
+const mkExit =l=>l.exitConditionJa||l.exitCondition||"";
+const mkTrig =l=>l.triggerJa||l.trigger||"";
+const mkColor=c=>MK_CAT_COLORS[c.labelJa||c.label]||"#666";
+
+function loadMK(){
+  fetch("mk_catalog.json").then(r=>r.json()).then(d=>{
+    MK_DATA=d; MK_DATA._bySlug={};
+    d.loops.forEach(l=>{ l._type=l.triggerType; MK_DATA._bySlug[l.slug]=l; });
+    MK_DATA.catList=d.categories.map(c=>({slug:c.slug,label:c.labelJa||c.label}));
+    const t=$("#mkTabCount"); if(t) t.textContent="("+d.loops.length+")";
+    const kc=$("#mkKpiCount"); if(kc) kc.textContent=d.loops.length;
+    const kcat=$("#mkKpiCats"); if(kcat) kcat.textContent=MK_DATA.catList.length;
+    if(source==="mk") renderMKGrid();
+  }).catch(()=>{ const t=$("#mkTabCount"); if(t) t.textContent="(読込失敗)"; });
+}
+
+function renderMKGrid(){
+  if(!MK_DATA) return;
+  const q=mkSearchQ.toLowerCase().trim();
+  let loops=MK_DATA.loops;
+  if(mkCatFilter!=="all") loops=loops.filter(l=>l.category.slug===mkCatFilter);
+  if(mkTypeFilter!=="all") loops=loops.filter(l=>l._type===mkTypeFilter);
+  loops=profFilter(loops);
+  if(q) loops=loops.filter(l=>mkTitle(l).toLowerCase().includes(q)||mkDesc(l).toLowerCase().includes(q)||
+    l.title.toLowerCase().includes(q)||(l.steps||[]).some(s=>s.toLowerCase().includes(q))||
+    (l.keywords||[]).some(k=>k.toLowerCase().includes(q)));
+  const catEl=$("#mkCatChips");
+  if(catEl){
+    const all=`<button class="ff-chip${mkCatFilter==="all"?" on":""}" data-mkcat="all">すべて (${MK_DATA.loops.length})</button>`;
+    catEl.innerHTML=all+MK_DATA.catList.map(c=>{
+      const n=MK_DATA.loops.filter(l=>l.category.slug===c.slug).length;
+      return `<button class="ff-chip${mkCatFilter===c.slug?" on":""}" data-mkcat="${esc(c.slug)}">${esc(c.label)} (${n})</button>`;
+    }).join("");
+  }
+  const typeEl=$("#mkTypeChips");
+  if(typeEl){
+    const all=`<button class="ff-chip${mkTypeFilter==="all"?" on":""}" data-mktype="all">全タイプ</button>`;
+    typeEl.innerHTML=all+LOOP_TYPE_ORDER.map(t=>{
+      const n=MK_DATA.loops.filter(l=>l._type===t).length; if(!n) return "";
+      return `<button class="ff-chip${mkTypeFilter===t?" on":""}" data-mktype="${t}" title="${esc(typeInfo(t).note)}">${typeInfo(t).icon} ${esc(typeInfo(t).label)} (${n})</button>`;
+    }).join("");
+  }
+  const cnt=$("#mkCount"); if(cnt) cnt.textContent=loops.length;
+  const kf=$("#mkKpiFiltered"); if(kf) kf.textContent=loops.length;
+  const grid=$("#mkGrid"); if(!grid) return;
+  grid.innerHTML=loops.length?loops.map(mkCardHTML).join(""):'<div class="empty"><b>該当するMKループがありません</b></div>';
+}
+
+function mkCardHTML(l){
+  const color=mkColor(l.category), d0=mkDesc(l);
+  const isFav=favorites.has("mk:"+l.slug);
+  return `<article class="card">
+    <div class="badges">
+      <span class="badge cat" style="border-left:3px solid ${color}">${esc(l.category.labelJa||l.category.label)}</span>
+      <span class="badge type" title="${esc(typeInfo(l._type).note)}">${typeInfo(l._type).icon} ${esc(typeInfo(l._type).label)}</span>
+      ${l.cadence?`<span class="badge trg" style="background:none;border:1px solid var(--line2);color:var(--sub)">${esc(l.cadence.substring(0,22))}</span>`:""}
+    </div>
+    <h4>${esc(mkTitle(l))}</h4>
+    <div class="goal">${esc(d0.substring(0,130))}${d0.length>130?"...":""}</div>
+    <div class="strat">止めどき：${esc(mkExit(l).substring(0,110))}${mkExit(l).length>110?"...":""}</div>
+    <div class="card-foot">
+      <span class="agents">${esc((l.keywords||[]).slice(0,2).join(" / "))}</span>
+      <button class="btn fav-btn${isFav?" on":""}" data-fav="mk:${esc(l.slug)}" title="お気に入り">★</button>
+      <button class="btn" data-mkview="${esc(l.slug)}">詳細</button>
+      <button class="btn primary" data-mkcopy="${esc(l.slug)}">Copy</button>
+    </div>
+  </article>`;
+}
+
+// MK は起動プロンプトを持たないため、手順から組み立てて配る
+function mkPrompt(l){
+  const L=[`「${mkTitle(l)}」を実行してください。`,""];
+  if(mkDesc(l)) L.push(`目的: ${mkDesc(l)}`);
+  if(l.cadence) L.push(`確認の頻度: ${l.cadence}`);
+  if(mkTrig(l)) L.push(`動かすとき: ${mkTrig(l)}`);
+  if((l.steps||[]).length){ L.push("", "手順:"); l.steps.forEach((s,i)=>L.push(`${i+1}. ${s}`)); }
+  if(l.verification) L.push("", `自己点検: ${l.verification}`);
+  if(mkExit(l)) L.push("", `止めどき: ${mkExit(l)}`);
+  return L.join("\n");
+}
+
+function openMKModal(loop){
+  currentLoop={_mk:true,...loop};
+  trackEvent("loop_view", { loopId: loop.slug, src: "MK" });
+  const color=mkColor(loop.category);
+  $("#mBadges").innerHTML=`
+    <span class="badge cat" style="border-left:3px solid ${color}">${esc(loop.category.labelJa||loop.category.label)}</span>
+    <span class="badge type" title="${esc(typeInfo(loop._type).note)}">${typeInfo(loop._type).icon} ${esc(typeInfo(loop._type).label)}</span>
+    <span class="badge trg" style="background:none;border:1px solid var(--line2);color:var(--sub)">MK #${loop.number}</span>
+    <span style="font-size:11px;color:var(--faint)">${esc(loop.cadence||"")}</span>`;
+  $("#mTitle").textContent=mkTitle(loop);
+  const steps=(loop.steps||[]).length
+    ? `<div class="m-sec"><b class="lbl">手順（原文）</b><ol style="margin:6px 0 0 18px;font-size:13px;line-height:1.9;color:var(--sub)">${loop.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`
+    : "";
+  const verify=loop.verification
+    ? `<div class="m-sec"><b class="lbl">自己点検（原文）</b><p style="color:var(--sub);font-size:13px;line-height:1.7">${esc(loop.verification)}</p></div>`
+    : "";
+  $("#mBody").innerHTML=`
+    <div class="m-sec tldr">
+      <div class="tldr-lead"><b class="lbl">このループがすること</b><p>${esc(mkDesc(loop))}</p></div>
+      <div class="tldr-meta">
+        <div class="tm"><b>確認の頻度</b><span>${esc(loop.cadence||"—")}</span></div>
+        <div class="tm"><b>ループタイプ</b><span>${typeInfo(loop._type).icon} ${esc(typeInfo(loop._type).label)}</span></div>
+        <div class="tm"><b>ライセンス</b><span>MIT</span></div>
+      </div>
+    </div>
+    ${loopGraphBlock((loop.steps||[]).slice(0,4).map((s,i)=>({label:`手順${i+1}`, sub:String(s).substring(0,22)})))}
+    <div class="m-sec"><b class="lbl">動かすとき</b><p style="font-size:13px;line-height:1.8">${esc(mkTrig(loop)||"—")}</p></div>
+    <div class="m-sec"><b class="lbl">止めどき <span class="lbl-note">＝空振りのときに何をするか</span></b><p style="font-size:13px;line-height:1.8">${esc(mkExit(loop))}</p></div>
+    ${steps}
+    ${verify}
+    <div class="m-sec">
+      <div class="prompt-head"><b>起動プロンプト（手順から生成）</b><button class="btn primary" id="mCopy">Copy</button></div>
+      <pre class="prompt" id="mPrompt"></pre>
+    </div>`;
+  const p=mkPrompt(loop);
+  $("#mPrompt").textContent=p;
+  $("#mCopy").addEventListener("click", e=>copyText(p, e.currentTarget));
+  $("#mCust").innerHTML=buildCustPanel();
+  initCustPanel(mkTitle(loop), p, mkDesc(loop), loop.url||"");
+  showLoopOverlay();
+  document.body.style.overflow="hidden";
+}
+
+function initMK(){
+  const grid=$("#mkGrid");
+  if(grid) grid.addEventListener("click", e=>{
+    const fv=e.target.closest("[data-fav]");
+    if(fv){ const id=fv.dataset.fav;
+      if(favorites.has(id)){favorites.delete(id);fv.classList.remove("on");}else{favorites.add(id);fv.classList.add("on");}
+      updateFavBar(); return; }
+    const vw=e.target.closest("[data-mkview]");
+    if(vw&&MK_DATA){ const l=MK_DATA._bySlug[vw.dataset.mkview]; if(l) openMKModal(l); return; }
+    const cp=e.target.closest("[data-mkcopy]");
+    if(cp&&MK_DATA){ const l=MK_DATA._bySlug[cp.dataset.mkcopy]; if(l) copyText(mkPrompt(l), cp); }
+  });
+  const catEl=$("#mkCatChips");
+  if(catEl) catEl.addEventListener("click",e=>{const c=e.target.closest("[data-mkcat]"); if(c){mkCatFilter=c.dataset.mkcat;renderMKGrid();}});
+  const typeEl=$("#mkTypeChips");
+  if(typeEl) typeEl.addEventListener("click",e=>{const c=e.target.closest("[data-mktype]"); if(c){mkTypeFilter=c.dataset.mktype;renderMKGrid();}});
+  const q=$("#mkQ");
+  if(q){ const d=debounce(()=>{mkSearchQ=q.value;renderMKGrid();},220);
+    q.addEventListener("input",d); q.addEventListener("search",d);
+    const clr=$("#mkQClear"); if(clr) clr.addEventListener("click",()=>{q.value="";mkSearchQ="";renderMKGrid();}); }
+}
+
 // ---- FF グリッド描画 ----
 function renderFFGrid(){
   if(!FF_DATA) return;
@@ -3881,6 +4238,10 @@ loadALE();
 initALE();
 loadLE();
 initLE();
+loadAL();
+initAL();
+loadMK();
+initMK();
 initChain();
 switchSource("di"); // 初期状態を明示確定（CSS display:none 問題の保険）
 </script>

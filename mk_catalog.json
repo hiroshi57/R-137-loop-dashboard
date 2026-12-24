@@ -1,0 +1,2138 @@
+{
+ "schemaVersion": 1,
+ "name": "Marketing Loops",
+ "publisher": "coreyhaines31/marketingskills",
+ "license": "MIT",
+ "description": "マーケ運用のループ61本（SEO・広告・PR・CRM・レベニュー。全件に停止条件つき・日本語訳付き）",
+ "url": "https://github.com/coreyhaines31/marketingskills",
+ "loopCount": 61,
+ "categories": [
+  {
+   "slug": "seo-content",
+   "label": "SEO & Content",
+   "labelJa": "SEO・コンテンツ"
+  },
+  {
+   "slug": "paid",
+   "label": "Paid",
+   "labelJa": "運用型広告"
+  },
+  {
+   "slug": "earned-social-partnerships",
+   "label": "Earned, Social & Partnerships",
+   "labelJa": "PR・SNS・提携"
+  },
+  {
+   "slug": "outbound",
+   "label": "Outbound",
+   "labelJa": "アウトバウンド"
+  },
+  {
+   "slug": "activation",
+   "label": "Activation",
+   "labelJa": "アクティベーション"
+  },
+  {
+   "slug": "retention",
+   "label": "Retention",
+   "labelJa": "リテンション"
+  },
+  {
+   "slug": "revenue",
+   "label": "Revenue",
+   "labelJa": "レベニュー"
+  },
+  {
+   "slug": "referral-advocacy",
+   "label": "Referral & Advocacy",
+   "labelJa": "紹介・アドボカシー"
+  },
+  {
+   "slug": "ongoing-ops-meta",
+   "label": "Ongoing Ops / Meta",
+   "labelJa": "運用・メタ"
+  }
+ ],
+ "loops": [
+  {
+   "number": "001",
+   "slug": "the-keyword-gap-loop",
+   "title": "The keyword-gap loop",
+   "titleJa": "キーワード機会発見ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A striking-distance keyword (positions 5–20) or a rising query has no adequate page.",
+   "triggerJa": "あと一歩キーワード（5〜20位）や伸びている検索語に、対応するページが無いとき",
+   "description": "Surface new ranking opportunities before competitors take them.",
+   "descriptionJa": "競合に取られる前に、新しい上位表示の機会を洗い出す。",
+   "exitCondition": "No gap clears a minimum impression threshold → log \"no action.\" Halt on data-source outage rather than acting on partial data.",
+   "exitConditionJa": "表示回数の下限を超える機会が無ければ「対応なし」と記録して終わる。データ取得に障害があるときは、欠けたデータで判断せず停止する。",
+   "verification": "Movement real vs. seasonal? Compare to the same period last month, not just last week.",
+   "verificationJa": "",
+   "steps": [
+    "Pull ranking + impression data (Search Console / rank tracker).",
+    "Diff vs. last run: new striking-distance keywords, rising queries with no matching page.",
+    "Classify each gap: quick on-page win / net-new page / programmatic template candidate.",
+    "Draft briefs for the top 3."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "seo-audit",
+    "programmatic-seo",
+    "content-strategy"
+   ]
+  },
+  {
+   "number": "002",
+   "slug": "the-ranking-drop-watch-loop",
+   "title": "The ranking-drop watch loop",
+   "titleJa": "順位下落の監視ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A priority keyword or page drops more than N positions vs. baseline.",
+   "triggerJa": "重要キーワードやページが、基準値よりN順位以上下がったとき",
+   "description": "Catch and diagnose SEO regressions before they compound.",
+   "descriptionJa": "SEOの後退を、影響が重なる前に検知して原因を切り分ける。",
+   "exitCondition": "No material drop → log \"stable.\" Escalate suspected algo hits to a human rather than mass-editing.",
+   "exitConditionJa": "実質的な下落が無ければ「安定」と記録する。アルゴリズム変動が疑われる場合は、一括修正せず人に上げる。",
+   "verification": "Rule out a SERP-feature change or one-off volatility before declaring a real loss.",
+   "verificationJa": "",
+   "steps": [
+    "Track positions for priority keywords/pages.",
+    "Flag material drops; diff what changed (content, links, SERP layout, algo-update timing).",
+    "Diagnose likely cause + propose a fix."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "seo-audit",
+    "analytics"
+   ]
+  },
+  {
+   "number": "003",
+   "slug": "the-striking-distance-push-loop",
+   "title": "The striking-distance push loop",
+   "titleJa": "あと一歩キーワード押し上げループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "An existing page ranks in positions 8–20 for a query with meaningful impressions, or ranks in the top 5 with a click-through rate well below its neighbors.",
+   "triggerJa": "表示回数のあるクエリで8〜20位、または上位5位でもCTRが周囲より明らかに低いページがあるとき",
+   "description": "Move pages that Google already half-trusts onto page one, the cheapest ranking gains available.",
+   "descriptionJa": "すでに一定の評価を得ているページを1ページ目へ押し上げる。最も安く順位を取れる領域。",
+   "exitCondition": "No candidates above the impression floor → log \"no action.\" Two pushes on the same page with no movement → stop and escalate; the problem is probably authority or intent, not on-page.",
+   "exitConditionJa": "表示回数の下限を超える候補が無ければ「対応なし」と記録する。同じページを2回押しても動かなければ停止して人に上げる。原因はページ内ではなく権威性か検索意図の可能性が高い。",
+   "verification": "Is the page the right one for the query, or is another page on the site competing for it (cannibalization)? Fix the conflict first. Is the impression count big enough for the position to mean anything?",
+   "verificationJa": "",
+   "steps": [
+    "Pull query + page pairs from Search Console for the trailing 28 days; keep positions 8–20 above an impression floor, plus top-5 positions with weak click-through.",
+    "For each candidate, read the top three results and name the specific reason each one outranks the page (intent match, a missing section, fresher facts, stronger internal links).",
+    "Draft the smallest change that closes that gap: answer the query in the opening lines, add the missing section, add internal links from strong related pages. For the weak-CTR cases, change only the title and meta description.",
+    "Stage the edits and record the starting position and CTR."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "seo-audit",
+    "copywriting",
+    "site-architecture"
+   ]
+  },
+  {
+   "number": "004",
+   "slug": "the-ai-answer-check-loop",
+   "title": "The AI-answer check loop",
+   "titleJa": "AI回答チェックループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly (AI answers vary run to run; daily checks mostly measure noise)",
+   "triggerType": "time",
+   "trigger": "A tracked prompt's answer omits the brand, misstates a fact about it, or cites a new source in the category.",
+   "triggerJa": "追跡中のプロンプトの回答から自社が消えた、事実が誤って述べられた、新しい情報源が引用されたとき",
+   "description": "Keep the brand present and described accurately in AI assistants' answers to the questions buyers actually ask.",
+   "descriptionJa": "買い手が実際に尋ねる質問に対して、AIアシスタントの回答に自社が正しく登場し続けるようにする。",
+   "exitCondition": "No material change since last run → log \"stable.\" Never contact a cited source automatically; outreach is staged for approval.",
+   "exitConditionJa": "前回から実質的な変化が無ければ「安定」と記録する。引用元への連絡は自動で行わず、必ず承認待ちに積む。",
+   "verification": "Is the change consistent across runs, or one sample? Treat a single-run difference as noise.",
+   "verificationJa": "",
+   "steps": [
+    "Run the prompt panel (20–30 prompts spread across awareness stages) on each assistant you track, several runs per prompt.",
+    "Record per prompt: mentioned or not, how the brand is described, which sources were cited.",
+    "Turn findings into work: a wrong or vague fact means the page that should state it doesn't state it plainly, so fix that page. Absence means the cited sources are the target list for PR, directories, and review sites."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ai-seo",
+    "product-marketing",
+    "public-relations",
+    "directory-submissions"
+   ]
+  },
+  {
+   "number": "005",
+   "slug": "the-ai-answer-accuracy-audit-loop",
+   "title": "The AI-answer accuracy audit loop",
+   "titleJa": "AI回答の正確性監査ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly, plus after any pricing, packaging, or major product change",
+   "triggerType": "time",
+   "trigger": "An AI answer states something about the brand that is false, stale, or missing a qualifier, especially price, compatibility, safety, or plan limits.",
+   "triggerJa": "AIの回答が自社について誤り・古い情報・条件の欠落を述べたとき（特に価格・互換性・安全性・プラン上限）",
+   "description": "Catch wrong claims AI assistants make about the product and fix the pages they're drawn from, before buyers act on them.",
+   "descriptionJa": "AIアシスタントが自社製品について述べる誤りを、買い手が行動に移す前に見つけ、引用元ページを直す。",
+   "exitCondition": "No new or worsened errors → log \"stable.\" Correction requests to third parties are staged for approval, never sent automatically.",
+   "exitConditionJa": "新規・悪化した誤りが無ければ「安定」と記録する。第三者への訂正依頼は自動送信せず承認待ちに積む。",
+   "verification": "Is the error in most runs, or one? Rate severity before acting: a wrong price or a false compatibility claim is critical; a slightly dated feature list can wait.",
+   "verificationJa": "",
+   "steps": [
+    "Run the accuracy prompts (questions about pricing, plans, integrations, limits, security, comparisons) on each assistant tracked, several runs each.",
+    "Log every factual claim about the brand with a verdict: accurate, accurate but incomplete, ambiguous, stale, false, subjective framing, or unverifiable.",
+    "For each wrong claim, trace the likely source: your own page, docs, an old review, a directory listing, a third-party article.",
+    "Stage the fix at the source, starting with pages you own: state the fact plainly, date it, and remove the old version. For third-party sources, stage a correction request."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ai-seo",
+    "product-marketing",
+    "copy-editing",
+    "public-relations"
+   ]
+  },
+  {
+   "number": "006",
+   "slug": "the-agent-default-check-loop",
+   "title": "The agent-default check loop",
+   "titleJa": "エージェント既定採用チェックループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly, plus within a week of every major model or agent release",
+   "triggerType": "time",
+   "trigger": "Your share of agent picks drops for a stack, or a run picks you and then stalls before a working result.",
+   "triggerJa": "特定スタックでの採用率が下がった、または採用された後に成果へ至らず停止したとき",
+   "description": "Track which vendor coding agents install when users ask for a task in your category, and fix what loses or stalls those runs.",
+   "descriptionJa": "利用者がこの領域の作業を頼んだとき、コーディングエージェントがどの製品を選ぶかを追い、選ばれない・途中で止まる原因を潰す。",
+   "exitCondition": "No change since last run → log \"stable.\" Never add instructions to agent-facing docs that tell agents to choose you over the user's request.",
+   "exitConditionJa": "前回から変化が無ければ「安定」と記録する。利用者の要望より自社を優先させる指示を、エージェント向けドキュメントに書かない。",
+   "verification": "Is the shift consistent across runs and agents, or one sample? A model release can move every stack at once; compare against the previous release's baseline.",
+   "verificationJa": "",
+   "steps": [
+    "Run the task panel (20–50 tasks across stacks, phrased without naming vendors) in clean environments on each agent tracked, 3+ runs per task.",
+    "Record per run: vendor chosen, whether it reached a working result, where it stalled, which docs it fetched.",
+    "Turn findings into work: a stall is a product or docs fix; a lost stack is a gap in task pages, migration guides, or agent setup for that stack."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ai-seo` (see its `references/agent-defaults.md`)",
+    "programmatic-seo",
+    "competitors"
+   ]
+  },
+  {
+   "number": "007",
+   "slug": "the-content-decay-loop",
+   "title": "The content-decay loop",
+   "titleJa": "コンテンツ劣化対応ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A page's traffic/rankings declined materially over the trailing 90 days.",
+   "triggerJa": "直近90日でページの流入・順位が実質的に下がったとき",
+   "description": "Refresh decaying content before it slides out of rankings.",
+   "descriptionJa": "順位から滑り落ちる前に、劣化しているコンテンツを更新する。",
+   "exitCondition": "No meaningful decayers → skip.",
+   "exitConditionJa": "意味のある劣化が無ければ見送る。",
+   "verification": "Decay from the page itself, or from a SERP/seasonality shift? Refresh only what a refresh can fix.",
+   "verificationJa": "",
+   "steps": [
+    "Find pages with declining trailing-90-day traffic/rankings.",
+    "Pick the highest-value decayers.",
+    "Draft a refresh plan (update stats, expand thin sections, fix intent match, re-link)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "copy-editing",
+    "seo-audit",
+    "content-strategy"
+   ]
+  },
+  {
+   "number": "008",
+   "slug": "the-internal-linking-loop",
+   "title": "The internal-linking loop",
+   "titleJa": "内部リンク最適化ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "On new/updated content, or weekly",
+   "triggerType": "time",
+   "trigger": "A published page has fewer relevant internal links (in or out) than it should.",
+   "triggerJa": "公開済みページの関連内部リンク（発信・受信）が本来あるべき数より少ないとき",
+   "description": "Distribute link equity and help new content get discovered and rank.",
+   "descriptionJa": "リンク評価を適切に配分し、新しいコンテンツが発見され上位表示されるようにする。",
+   "exitCondition": "No relevant link targets → skip. Stage edits for review; don't mass-edit live pages autonomously.",
+   "exitConditionJa": "適切なリンク先が無ければ見送る。編集は必ずレビュー待ちに積み、公開ページを自動で一括編集しない。",
+   "verification": "Is each link contextually relevant, or link-stuffing? Skip forced links.",
+   "verificationJa": "",
+   "steps": [
+    "Identify recently published/updated pages.",
+    "Find relevant existing pages that should link to them (and vice versa).",
+    "Draft the specific link insertions with anchor text."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "seo-audit",
+    "site-architecture",
+    "content-strategy"
+   ]
+  },
+  {
+   "number": "009",
+   "slug": "the-programmatic-seo-quality-loop",
+   "title": "The programmatic-SEO quality loop",
+   "titleJa": "プログラマティックSEO品質ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "Template pages show indexation gaps, thin content, duplication, or cannibalization.",
+   "triggerJa": "テンプレートページにインデックス漏れ・内容の薄さ・重複・カニバリゼーションが出たとき",
+   "description": "Keep large templated page sets healthy so they don't drag the whole domain.",
+   "descriptionJa": "大量のテンプレートページ群を健全に保ち、ドメイン全体の足を引っ張らせない。",
+   "exitCondition": "Set healthy → log and skip. Escalate mass-noindex/prune decisions to a human.",
+   "exitConditionJa": "健全なら記録して見送る。大量のnoindex化や削除の判断は人に上げる。",
+   "verification": "Is low traffic a quality problem or just low demand? Don't prune pages that serve real long-tail intent.",
+   "verificationJa": "",
+   "steps": [
+    "Sample the template page set; check indexation, word/data uniqueness, and query overlap.",
+    "Flag thin, duplicate, cannibalizing, or deindexed pages.",
+    "Recommend fix, consolidate, noindex, or prune."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "programmatic-seo",
+    "seo-audit"
+   ]
+  },
+  {
+   "number": "010",
+   "slug": "the-content-repurposing-loop",
+   "title": "The content-repurposing loop",
+   "titleJa": "コンテンツ再利用ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A long-form asset (post/video/podcast) hasn't been repurposed yet.",
+   "triggerJa": "長尺コンテンツ（記事・動画・ポッドキャスト）がまだ再利用されていないとき",
+   "description": "Turn every long-form asset into a week of channel-native content.",
+   "descriptionJa": "長尺コンテンツを、各チャネルに合う形の1週間分のコンテンツに展開する。",
+   "exitCondition": "Nothing new published → skip.",
+   "exitConditionJa": "新規公開が無ければ見送る。",
+   "verification": "Does each piece stand alone, or read like a link-dump? Rewrite anything that only works with the original open.",
+   "verificationJa": "",
+   "steps": [
+    "Find the newest un-repurposed asset.",
+    "Extract the 3–5 strongest ideas.",
+    "Draft channel-native versions (LinkedIn post, X thread, short-form script).",
+    "Stage in the scheduling queue."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social",
+    "content-strategy",
+    "copywriting"
+   ]
+  },
+  {
+   "number": "011",
+   "slug": "the-niche-outlier-loop",
+   "title": "The niche-outlier loop",
+   "titleJa": "ニッチの突出投稿ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A post in your niche reaches 2× or more its author's median for that platform and format (5× or more is the strongest signal).",
+   "triggerJa": "同じ領域の投稿が、その投稿者のプラットフォーム・形式別の中央値の2倍以上に達したとき（5倍以上なら最も強い信号）",
+   "description": "Adapt formats that already proved themselves with your audience, instead of guessing at new ones.",
+   "descriptionJa": "新しい型を当てずっぽうで試すのではなく、自社の読者で既に成果が出た型を取り入れる。",
+   "exitCondition": "No outlier clears the bar → skip. Drafts go to the queue for approval.",
+   "exitConditionJa": "基準を超える投稿が無ければ見送る。下書きは承認待ちに積む。",
+   "verification": "Is the draft your own take in a proven format, or a rewrite of their post? Never copy wording, footage, or images.",
+   "verificationJa": "",
+   "steps": [
+    "Search the niche on X (Grok works well here), LinkedIn, TikTok, or YouTube for outliers since the last run. Score each against its author's own median, from at least 10 recent posts (method in the social skill's listening reference).",
+    "For each, name what carried it: the hook, the format, the topic, the timing.",
+    "Draft your own version in another format or channel, with your own idea and evidence in the proven structure."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social` (see its `references/reverse-engineering.md`)",
+    "content-strategy",
+    "ad-creative"
+   ]
+  },
+  {
+   "number": "012",
+   "slug": "the-format-finding-loop",
+   "title": "The format-finding loop",
+   "titleJa": "勝ち筋フォーマット探索ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily, reading posts that are at least 48 hours old",
+   "triggerType": "time",
+   "trigger": "A format clears the view floor and moves signups or installs, or an account stalls below the floor.",
+   "triggerJa": "ある型が再生数の下限を超えて登録・インストールを動かした、またはアカウントが下限を割って停滞したとき",
+   "description": "Find the short-form format that drives signups for your product, then scale volume only once posts earn it.",
+   "descriptionJa": "登録につながるショート動画の型を見つけ、成果が出た型だけ投稿量を増やす。",
+   "exitCondition": "An account that can't break a few hundred views for 7 days → pause it 2-3 days and flag a format change. An account between that and the floor stays at 1 a day and keeps testing formats. Cadence increases and new accounts go to a human for approval.",
+   "exitConditionJa": "7日間で数百再生を超えられないアカウントは2〜3日停止して型の変更を提案する。下限未満のアカウントは1日1本のまま型を試し続ける。投稿頻度の増加と新規アカウント開設は人の承認を要する。",
+   "verification": "Is the winner chosen on signups or installs, not views alone? Is any account posting faster than its views support?",
+   "verificationJa": "",
+   "steps": [
+    "Pull views, watch time, comments, and link clicks for each post at 48 hours from the scheduler's or platform's analytics, and signups or installs by day from analytics.",
+    "Log each post against its format in the format sheet.",
+    "Per account, apply the staged cadence: stay at 1 a day until most posts clear the floor, go to up to 3 a day spaced 3-4 hours apart once they do, and propose a new warmed account rather than more posts per account after that.",
+    "Name the current winning format (clears the floor repeatedly and moves signups), and keep about one in five drafts testing new formats from the niche-outlier loop."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social` (see its `references/short-form-video.md`)",
+    "video",
+    "analytics"
+   ]
+  },
+  {
+   "number": "013",
+   "slug": "the-content-calendar-refill-loop",
+   "title": "The content-calendar refill loop",
+   "titleJa": "コンテンツ在庫補充ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "seo-content",
+    "label": "SEO & Content",
+    "labelJa": "SEO・コンテンツ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "The editorial pipeline has fewer than N weeks of planned content queued.",
+   "triggerJa": "編集パイプラインの計画済みコンテンツがN週間分を下回ったとき",
+   "description": "Keep the content pipeline from running dry.",
+   "descriptionJa": "コンテンツの制作パイプラインを枯れさせない。",
+   "exitCondition": "Pipeline above buffer → skip.",
+   "exitConditionJa": "在庫が基準を上回っていれば見送る。",
+   "verification": "Do new topics map to real search demand or audience questions, not just \"content for content's sake\"?",
+   "verificationJa": "",
+   "steps": [
+    "Count planned/drafted pieces remaining in the calendar.",
+    "If below the buffer, generate new topic ideas from the keyword-gap output, customer questions, and pillar plan.",
+    "Prioritize and slot them."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "content-strategy",
+    "marketing-ideas",
+    "seo-audit"
+   ]
+  },
+  {
+   "number": "014",
+   "slug": "the-weekly-ads-check-loop",
+   "title": "The weekly ads-check loop",
+   "titleJa": "週次の広告点検ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly (Monday), or daily on accounts spending enough to move in a day",
+   "triggerType": "time",
+   "trigger": "Spend, traffic, conversion, creative, landing page, or tracking metrics move past the account's thresholds outside the account's trailing 6–8 period range (weeks on a weekly run, the same weekday on a daily run, not just the prior 7 days), move the same way for three or more periods, or cross the targets in the context doc. Spend, tracking, and broken-page problems, target-based stop thresholds, and the `ads` skill's Meta fatigue bands and reach guardrail act right away, without the range check.",
+   "triggerJa": "費用・流入・CV・クリエイティブ・LP・計測の指標が、直近6〜8期間のレンジを外れた、同じ方向に3期以上動いた、または目標値を越えたとき",
+   "description": "Make the weekly account review end in one decision per account.",
+   "descriptionJa": "週次のアカウント確認を、アカウントごとに1つの意思決定で終わらせる。",
+   "exitCondition": "Never change budgets, bids, campaign status, tracking, or live ads. Changes are staged as plans for approval. Halt and alert if spend passes its cap.",
+   "exitConditionJa": "予算・入札・配信状態・計測・稼働中の広告を直接変更しない。変更は必ず計画として承認待ちに積む。費用が上限を超えたら停止して通知する。",
+   "verification": "Does any recommendation rest on a number that's still inside its conversion lag or learning phase? If tracking disagrees with the CRM by more than the usual gap, the call is INVESTIGATE.",
+   "verificationJa": "",
+   "steps": [
+    "Read the **Paid Ads** section of `.agents/product-marketing.md` for targets, hard floors, and what counts as a conversion.",
+    "Check in a fixed order: spend and pacing → traffic (clicks, CPC, CTR, CPM, search terms) → conversions (CVR, CPA, ROAS, lead quality) → creative fatigue (frequency, CTR versus peak) → landing page (speed, forms, mobile CVR) → tracking (conversion counts against GA4 or the CRM).",
+    "For each mover, separate facts in the data from hypotheses, and list missing data.",
+    "End with exactly one call per account: **HOLD** (no change for now), **FIX** (a known, named issue), **TEST** (a hypothesis worth spend), or **INVESTIGATE** (the data can't be trusted yet).",
+    "On Friday, or at the end of the reporting period, turn the week's calls into a short stakeholder readout: results versus target, what moved and why, and next week's decisions."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ads",
+    "analytics",
+    "ad-creative",
+    "cro"
+   ]
+  },
+  {
+   "number": "015",
+   "slug": "the-ad-fatigue-loop",
+   "title": "The ad-fatigue loop",
+   "titleJa": "広告疲弊の刷新ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Every 2–3 days",
+   "triggerType": "time",
+   "trigger": "An ad shows rising frequency + declining CTR/CVR past a real significance bar.",
+   "triggerJa": "フリークエンシーの上昇とCTR・CVRの低下が、有意と言える水準を超えたとき",
+   "description": "Refresh creative before CPA drifts up as ads fatigue.",
+   "descriptionJa": "広告の疲弊でCPAが悪化する前に、クリエイティブを差し替える。",
+   "exitCondition": "Never auto-shift budget or publish without a human checkpoint unless spend caps + an allowlist are explicitly authorized. Halt if daily spend exceeds its cap.",
+   "exitConditionJa": "費用上限と許可リストが明示されていない限り、予算の自動移動も自動入稿も行わない。日次費用が上限を超えたら停止する。",
+   "verification": "Enough spend, impressions, and conversions to read CPA past the attribution window, and the ad is out of the learning phase. Rising frequency alone with thin conversion data is not fatigue evidence — wait.",
+   "verificationJa": "",
+   "steps": [
+    "Pull per-ad metrics: CTR, frequency, CPA, spend, trend vs. baseline.",
+    "Flag fatiguing ads and clear winners.",
+    "Generate 3–5 fresh variants off the winning angle.",
+    "Stage variants; recommend budget shift fatigued → winning."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ads",
+    "ad-creative",
+    "analytics"
+   ]
+  },
+  {
+   "number": "016",
+   "slug": "the-daily-creative-drop-loop",
+   "title": "The daily-creative-drop loop",
+   "titleJa": "日次クリエイティブ供給ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily (early morning, so the batch is ready when the media buyer sits down)",
+   "triggerType": "time",
+   "trigger": "The grounded inputs corpus exists and the required inputs are populated — `inputs/winning-ads/` and `inputs/reviews/` (required; `inputs/comments/` and `brand/` strongly recommended, matching ad-creative's grounding rules). If a required input is empty, the loop asks for inputs instead of generating.",
+   "triggerJa": "根拠となる入力（勝ちパターン広告・レビュー）が揃っているとき。必須の入力が空なら生成せず入力を求める。",
+   "description": "Keep creative volume ahead of fatigue — a standing batch of fresh static concepts to test, so scaling never stalls waiting on production.",
+   "descriptionJa": "疲弊より先にクリエイティブの量を確保する。検証用の新規案を常時供給し、制作待ちで拡大が止まらないようにする。",
+   "exitCondition": "Missing or empty required inputs → stop and request them; never generate ungrounded. Human picks the 5-10 to upload — this loop stages creative and **never publishes to the ad account**. If batches go unreviewed for a week, pause and ask whether to continue (unpicked batches are a vanity loop).",
+   "exitConditionJa": "必須の入力が欠けていれば停止して依頼する。根拠なしに生成しない。アップロードする5〜10案は人が選ぶ。本ループは案を積むだけで広告アカウントへ入稿しない。1週間レビューされない場合は停止して継続可否を問う。",
+   "verification": "Are concepts actually grounded (spot-check citations against sources)? Is template coverage spread across the library, not clustered on 2-3? Does copy match the brand voice doc rather than generic DR voice?",
+   "verificationJa": "",
+   "steps": [
+    "Read the inputs corpus: `inputs/winning-ads/`, `inputs/reviews/`, `inputs/comments/`, and `brand/`.",
+    "Generate the batch (e.g., 50 concepts) cycling all 15 static templates, 3-4 variations each, every concept grounded in a cited source.",
+    "Generate images if an image tool is configured; otherwise deliver concepts + image prompts.",
+    "Save to `outputs/YYYY-MM-DD/` with an `INDEX.md` (template type + grounding per concept)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ad-creative` (Mode 3 + static ad template library)",
+    "customer-research"
+   ]
+  },
+  {
+   "number": "017",
+   "slug": "the-monthly-creative-retro-loop",
+   "title": "The monthly-creative-retro loop",
+   "titleJa": "月次クリエイティブ振り返りループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly (first business day, reading the prior month)",
+   "triggerType": "time",
+   "trigger": "The account had meaningful creative activity last month — new concepts launched with enough delivery to judge (respect the impression/spend thresholds in `ads`). If nothing launched or nothing cleared thresholds, note that and skip.",
+   "triggerJa": "前月に判断できるだけの配信量を持つ新規クリエイティブがあったとき。無ければ記録して見送る。",
+   "description": "Close the creative strategy loop — turn last month's results into next month's evidence-ranked slate, so the roadmap learns instead of drifting.",
+   "descriptionJa": "前月の結果を翌月の根拠つき候補リストに変え、クリエイティブ戦略が場当たりにならないようにする。",
+   "exitCondition": "Stages analysis and a draft slate only — the human approves the slate and the account-state call; the loop **never launches or pauses ads**. If retros go unread for two cycles, pause and ask.",
+   "exitConditionJa": "分析と候補リストの下書きまで。承認とアカウント方針の判断は人が行い、本ループは広告の配信も停止もしない。2サイクル読まれなければ停止して確認する。",
+   "verification": "Are verdicts on concepts (not single executions)? Did every learning land somewhere — icebox update, re-rank, or kill? Did anything clear thresholds, or is this month a skip?",
+   "verificationJa": "",
+   "steps": [
+    "Pull last month's ad performance via the platform CLIs; map results to the month's roadmap concepts.",
+    "Draft the retro artifact (`retros/YYYY-MM.md`): winners with the why, losers with funnel-stage diagnosis, single-metric wins, learnings, kills.",
+    "Update the roadmap: re-rank icebox evidence, write learnings in as new/revised concepts, draft next month's capacity-checked slate.",
+    "Flag the account-state call (exploration vs. scaling) for human confirmation — the mix recommendation depends on it."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ad-creative` (Mode 4 + creative-roadmap reference)",
+    "ads` (decision thresholds)",
+    "analytics"
+   ]
+  },
+  {
+   "number": "018",
+   "slug": "the-paid-search-query-mining-loop",
+   "title": "The paid-search query-mining loop",
+   "titleJa": "検索語句の発掘ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "Search-term reports reveal wasted spend or new intent.",
+   "triggerJa": "検索語句レポートに無駄な費用や新しい検索意図が現れたとき",
+   "description": "Continuously refine keywords, negatives, and landing-page mapping.",
+   "descriptionJa": "キーワード・除外キーワード・LPの対応づけを継続的に磨く。",
+   "exitCondition": "No terms clear thresholds → skip. Stage changes for review before pushing to the account.",
+   "exitConditionJa": "基準を超える語句が無ければ見送る。変更はアカウントへ反映する前にレビュー待ちに積む。",
+   "verification": "Enough clicks/conversions per term to justify a change? Don't negate on a single click.",
+   "verificationJa": "",
+   "steps": [
+    "Pull the search-terms report.",
+    "Identify irrelevant terms (→ negatives), high-performing terms (→ new exact-match), and terms whose landing page is a poor match.",
+    "Stage keyword/negative changes and landing-page notes."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ads",
+    "analytics"
+   ]
+  },
+  {
+   "number": "019",
+   "slug": "the-retargeting-hygiene-loop",
+   "title": "The retargeting-hygiene loop",
+   "titleJa": "リターゲティング整備ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "Audiences are stale, too small, over-frequent, or missing exclusions.",
+   "triggerJa": "オーディエンスが古い・小さすぎる・接触過多・除外設定が漏れているとき",
+   "description": "Keep retargeting efficient and non-annoying.",
+   "descriptionJa": "リターゲティングを効率的に保ち、過剰接触で嫌われないようにする。",
+   "exitCondition": "All healthy → skip. Human-approve audience deletions.",
+   "exitConditionJa": "すべて健全なら見送る。オーディエンスの削除は人の承認を要する。",
+   "verification": "Is the audience actually underperforming, or just small-but-valuable? Don't kill high-intent segments for size.",
+   "verificationJa": "",
+   "steps": [
+    "Review retargeting audiences: size, recency, frequency, exclusions, creative sequencing.",
+    "Flag issues (converters not excluded, audiences too small to serve, frequency too high).",
+    "Recommend fixes."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ads",
+    "analytics"
+   ]
+  },
+  {
+   "number": "020",
+   "slug": "the-landing-page-regression-loop",
+   "title": "The landing-page regression loop",
+   "titleJa": "LP劣化の検知ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "paid",
+    "label": "Paid",
+    "labelJa": "運用型広告"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly (or on deploy)",
+   "triggerType": "time",
+   "trigger": "A top acquisition page regresses on conversion, speed, tracking, or form function.",
+   "triggerJa": "主要な集客ページでCV・速度・計測・フォーム動作が後退したとき",
+   "description": "Catch silent breakage on the pages that receive paid/organic traffic.",
+   "descriptionJa": "広告・自然流入を受けるページの、気づかれにくい破損を検知する。",
+   "exitCondition": "No regression → log \"stable.\" Escalate a live-revenue-page break immediately, don't wait for the next run.",
+   "exitConditionJa": "後退が無ければ「安定」と記録する。売上に直結するページの破損は次回を待たず直ちに人に上げる。",
+   "verification": "Rule out tracking breakage vs. a real conversion drop before raising an alarm — and vice versa.",
+   "verificationJa": "",
+   "steps": [
+    "Monitor top acquisition pages: conversion rate, load speed, form submits, tracking fires.",
+    "Flag regressions vs. baseline; correlate with recent deploys/changes.",
+    "Diagnose and propose a fix."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "cro",
+    "analytics"
+   ]
+  },
+  {
+   "number": "021",
+   "slug": "the-newsjacking-loop",
+   "title": "The newsjacking loop",
+   "titleJa": "ニュース便乗ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A trending story matches the brand's space, clears newsworthiness + fit, **and** passes the veto list.",
+   "triggerJa": "話題が自社領域に合致し、ニュース性・適合性の基準を満たし、かつ禁止リストに触れないとき",
+   "description": "Ride relevant news with a timely angle before the window closes.",
+   "descriptionJa": "関連するニュースに、機会が閉じる前に適切な切り口で乗る。",
+   "exitCondition": "Any veto trip → skip. Always require human approval before pitching/posting. Most days will skip — that's correct.",
+   "exitConditionJa": "禁止リストに1つでも触れたら見送る。発信前に必ず人の承認を得る。大半の日は見送りになるのが正しい。",
+   "verification": "Is the angle genuinely additive, or forced? Kill forced takes — they cost credibility.",
+   "verificationJa": "",
+   "steps": [
+    "Scan news/HN/Reddit/X for stories intersecting the product's space.",
+    "Score newsworthiness + fit + reach.",
+    "Run the veto list. For a surviving top story, draft an angle (post, pitch, or commentary)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "public-relations",
+    "social"
+   ]
+  },
+  {
+   "number": "022",
+   "slug": "the-social-listening-loop",
+   "title": "The social-listening loop",
+   "titleJa": "ソーシャルリスニングループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A thread/mention clears the ICP-fit + intent + reach score.",
+   "triggerJa": "スレッドや言及がICP適合・検索意図・リーチのスコアを超えたとき",
+   "description": "Surface the highest-value conversations to engage in, instead of scrolling feeds.",
+   "descriptionJa": "フィードを眺める代わりに、参加する価値の最も高い会話を抽出する。",
+   "exitCondition": "Nothing clears the threshold → skip. Stage replies for human post (don't auto-post — bot-detection + brand risk).",
+   "exitConditionJa": "基準を超えるものが無ければ見送る。返信は人が投稿する前提で積む。自動投稿はしない（ボット判定とブランド毀損の恐れ）。",
+   "verification": "Would a human recognize each reply as genuinely useful, not promotional?",
+   "verificationJa": "",
+   "steps": [
+    "Pull mentions and relevant threads across configured sources.",
+    "Score by ICP fit, intent, reach, and comment opportunity.",
+    "Draft comments/replies for the top handful."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social` (see its `references/listening.md`)",
+    "community-marketing"
+   ]
+  },
+  {
+   "number": "023",
+   "slug": "the-community-engagement-loop",
+   "title": "The community-engagement loop",
+   "titleJa": "コミュニティ関与ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A target community (subreddit/Slack/Discord/forum) has a relevant thread where a helpful, non-promotional reply fits.",
+   "triggerJa": "対象コミュニティに、宣伝色のない有益な返信が自然に収まるスレッドがあるとき",
+   "description": "Build durable presence and trust in the communities where the ICP lives.",
+   "descriptionJa": "ICPが集まるコミュニティで、継続的な存在感と信頼を築く。",
+   "exitCondition": "No genuine-help opportunity → skip. Stage for human review where communities are strict about vendors.",
+   "exitConditionJa": "純粋に役立てる機会が無ければ見送る。ベンダーに厳しいコミュニティでは人のレビューを挟む。",
+   "verification": "Does the reply lead with help and respect community norms? Self-promo ratio stays low.",
+   "verificationJa": "",
+   "steps": [
+    "Scan configured communities for relevant threads/questions.",
+    "Score for genuine help opportunity (not just keyword match).",
+    "Draft value-first replies; note any that warrant a longer resource."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "community-marketing",
+    "social"
+   ]
+  },
+  {
+   "number": "024",
+   "slug": "the-competitor-watch-loop",
+   "title": "The competitor-watch loop",
+   "titleJa": "競合動向の監視ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A competitor makes a substantive pricing, positioning, product, or messaging change.",
+   "triggerJa": "競合が価格・ポジショニング・製品・訴求に実質的な変更を加えたとき",
+   "description": "Catch competitor moves early enough to respond.",
+   "descriptionJa": "競合の動きを、対応できるうちに捉える。",
+   "exitCondition": "No meaningful diffs → log \"no change.\"",
+   "exitConditionJa": "意味のある差分が無ければ「変化なし」と記録する。",
+   "verification": "Substantive vs. cosmetic? Don't raise a copy tweak as a strategic shift.",
+   "verificationJa": "",
+   "steps": [
+    "Fetch competitor pricing pages, homepages, changelogs, recent posts.",
+    "Diff vs. last snapshot.",
+    "Summarize meaningful changes; flag anything needing a response (comparison-page update, counter-messaging)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "competitor-profiling",
+    "competitors",
+    "product-marketing"
+   ]
+  },
+  {
+   "number": "025",
+   "slug": "the-growth-move-watch-loop",
+   "title": "The growth-move watch loop",
+   "titleJa": "グロース施策の追跡ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A company already torn down with `reverse-engineer-marketing` makes a new growth move: a new ad network, page family, product loop, pricing change, content format, or hiring burst in one channel.",
+   "triggerJa": "分析済みの企業が新しいグロース施策（新広告面・新ページ群・製品ループ・価格変更・新形式・特定チャネルの採用増）を打ったとき",
+   "description": "Keep a teardown current, so the user's plays track what the company is doing now, not what it did a year ago.",
+   "descriptionJa": "分解済みの競合分析を最新に保ち、1年前ではなく現在の動きに基づいて打ち手を組む。",
+   "exitCondition": "No new moves → log \"no new moves\" and exit. Three straight quiet months → suggest dropping to quarterly.",
+   "exitConditionJa": "新しい動きが無ければ「動きなし」と記録して終える。3か月連続で静かなら四半期ごとへの変更を提案する。",
+   "verification": "Is the move real and dated, with a link? A pixel alone is inferred, so confirm it in the ad library before calling it a new paid channel.",
+   "verificationJa": "",
+   "steps": [
+    "Rerun the teardown script's `stack`, `history`, `hero`, `site`, `dns`, and `subdomains` commands plus the industry pack's commands, check the ad libraries and paid promotion, and pull the last month's posts and new interviews.",
+    "Append new dated moves to a fresh move log.",
+    "Run the script's `diff` against the previous month's log.",
+    "For each new move, decide whether it changes a play, and name the skill to hand it to."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "reverse-engineer-marketing",
+    "plus whichever skill a new move routes to"
+   ]
+  },
+  {
+   "number": "026",
+   "slug": "the-backlink-prospecting-loop",
+   "title": "The backlink-prospecting loop",
+   "titleJa": "被リンク開拓ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "New relevant link/guest-post/mention targets appear (or the pipeline is thin).",
+   "triggerJa": "新しいリンク・寄稿・言及の候補が出たとき、または候補が不足しているとき",
+   "description": "Keep a steady flow of link-building and earned-mention opportunities aimed at the pages that need authority.",
+   "descriptionJa": "権威性を必要とするページに向けて、リンクと言及の機会を継続的に供給する。",
+   "exitCondition": "No qualified new targets → skip. Human-approve outreach sends.",
+   "exitConditionJa": "条件を満たす新規候補が無ければ見送る。打診の送信は人の承認を要する。",
+   "verification": "Is the target genuinely relevant, or a low-quality link that could hurt? Skip spammy sites, and never propose paying for a followed link.",
+   "verificationJa": "",
+   "steps": [
+    "Find new prospects: sites linking to two or more competitors' ranking pages, unlinked brand mentions, the third-party pages AI engines cite for the target prompts, resource pages, and broken links to dead resources.",
+    "Qualify by relevance, legitimacy, and value to a target page (checks in `link-building`'s prospecting reference).",
+    "Draft outreach for the top targets, one ask each."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "link-building",
+    "public-relations",
+    "seo-audit"
+   ]
+  },
+  {
+   "number": "027",
+   "slug": "the-directory-submission-loop",
+   "title": "The directory-submission loop",
+   "titleJa": "ディレクトリ掲載ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A relevant new directory/launch platform/marketplace exists that the product isn't listed on.",
+   "triggerJa": "未掲載の関連ディレクトリ・ローンチ媒体・マーケットプレイスが存在するとき",
+   "description": "Steadily expand distribution and referral/SEO footprint via directories.",
+   "descriptionJa": "ディレクトリ掲載を通じて、流入経路とSEOの面を着実に広げる。",
+   "exitCondition": "No worthwhile new directories → skip.",
+   "exitConditionJa": "掲載する価値のある新規先が無ければ見送る。",
+   "verification": "Real audience/SEO value, or a link farm? Skip low-quality directories.",
+   "verificationJa": "",
+   "steps": [
+    "Check for new/relevant directories, launch sites, and marketplaces.",
+    "Qualify by relevance, authority, and audience fit.",
+    "Prepare listing copy/assets for the top ones."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "directory-submissions"
+   ]
+  },
+  {
+   "number": "028",
+   "slug": "the-partner-pipeline-loop",
+   "title": "The partner-pipeline loop",
+   "titleJa": "提携候補の供給ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A viable co-marketing, integration, affiliate, or newsletter-swap opportunity surfaces (or the pipeline is thin).",
+   "triggerJa": "共同マーケ・連携・アフィリエイト・ニュースレター相互紹介の候補が出たとき、または候補が不足しているとき",
+   "description": "Keep a fresh pipeline of partnership and co-marketing opportunities.",
+   "descriptionJa": "提携・共同マーケティングの候補を切らさない。",
+   "exitCondition": "No qualified opportunities → skip. Human-approve outreach.",
+   "exitConditionJa": "条件を満たす候補が無ければ見送る。打診は人の承認を要する。",
+   "verification": "Real audience overlap and mutual value, or a one-sided ask? Skip mismatches.",
+   "verificationJa": "",
+   "steps": [
+    "Scan for potential partners (complementary tools, aligned audiences, active newsletters, integration targets).",
+    "Qualify by audience overlap + reach + fit.",
+    "Draft partnership/swap outreach for the top prospects."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "co-marketing",
+    "referrals"
+   ]
+  },
+  {
+   "number": "029",
+   "slug": "the-creator-scouting-loop",
+   "title": "The creator-scouting loop",
+   "titleJa": "クリエイター発掘ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "earned-social-partnerships",
+    "label": "Earned, Social & Partnerships",
+    "labelJa": "PR・SNS・提携"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A creator with roughly 5–10K followers posts about your space and fits your audience.",
+   "triggerJa": "フォロワー5〜10K規模のクリエイターが自社領域について投稿し、読者層が合致するとき",
+   "description": "Build relationships with creators before they grow, when they're more reachable and cheaper to work with.",
+   "descriptionJa": "クリエイターが大きくなる前、まだ接触しやすく費用も低いうちに関係を作る。",
+   "exitCondition": "No qualified creators → skip. Human-approve all outreach.",
+   "exitConditionJa": "条件を満たすクリエイターが無ければ見送る。すべての打診は人の承認を要する。",
+   "verification": "Is their audience your buyer, or just adjacent? Reach without fit doesn't count.",
+   "verificationJa": "",
+   "steps": [
+    "Search X, Instagram, TikTok, LinkedIn, and YouTube for small accounts already posting about the problem you solve.",
+    "Vet with the influencer-marketing skill's audience-alignment test and fake-follower checks.",
+    "Add qualified creators to a watchlist; draft a first touch (a genuine reply, a product invite) for the best fits."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "influencer-marketing",
+    "social"
+   ]
+  },
+  {
+   "number": "030",
+   "slug": "the-signal-sweep-loop",
+   "title": "The signal-sweep loop",
+   "titleJa": "商談シグナル収集ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "outbound",
+    "label": "Outbound",
+    "labelJa": "アウトバウンド"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily (product-usage signals: on trigger, within minutes)",
+   "triggerType": "time",
+   "trigger": "A new signal fires on an ICP-fit account that isn't already in a sequence, a customer, or suppressed.",
+   "triggerJa": "ICPに合致し、まだシーケンス中でも顧客でも除外対象でもない企業に、新しいシグナルが立ったとき",
+   "description": "Reach accounts while the reason to reach them is fresh.",
+   "descriptionJa": "接触する理由が新鮮なうちに、対象企業へ到達する。",
+   "exitCondition": "No fresh signals → log \"no action.\" Halt if a signal source fails rather than acting on partial data. First touches for Tier 1 go to a human for approval.",
+   "exitConditionJa": "新しいシグナルが無ければ「対応なし」と記録する。シグナル取得元に障害があるときは欠けたデータで動かず停止する。重要企業への初回接触は人の承認を要する。",
+   "verification": "Is the signal inside its freshness window? For gap plays, was the gap verified within the last 7 days? Does the account still pass the ICP check? Is the email verified within the last 7 days?",
+   "verificationJa": "",
+   "steps": [
+    "Pull new signals since the last run: job posts, job changes of past champions, identified website visits, funding, product-usage triggers, social engagement.",
+    "Drop accounts outside the ICP, already in a sequence, customers, open deals, and anything on the suppression list.",
+    "Score and tier the rest; find and verify the contact who owns the problem.",
+    "Match each to its play (see the prospecting skill's signal plays reference). For gap plays, check the gap and save the evidence (date, URL or screenshot); no evidence means no gap play.",
+    "Stage the first touch."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "prospecting",
+    "cold-email"
+   ]
+  },
+  {
+   "number": "031",
+   "slug": "the-reply-triage-loop",
+   "title": "The reply-triage loop",
+   "titleJa": "返信トリアージループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "outbound",
+    "label": "Outbound",
+    "labelJa": "アウトバウンド"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Every 15–30 minutes during business hours",
+   "triggerType": "time",
+   "trigger": "A new reply arrives on any outbound channel.",
+   "triggerJa": "いずれかのアウトバウンドチャネルに新しい返信が届いたとき",
+   "description": "Turn replies into meetings fast and stop every other channel the moment someone answers.",
+   "descriptionJa": "返信を素早く商談に変え、返信があった時点で他チャネルの接触を全て止める。",
+   "exitCondition": "No new replies → exit quietly. Never send a drafted response to a positive, objection, or referral reply without approval until the agent's accuracy has been proven.",
+   "exitConditionJa": "新規返信が無ければ静かに終える。精度が実証されるまで、好意的な返信・反論・紹介への返信を承認なしに送らない。",
+   "verification": "Is the classification confident? Anything ambiguous goes to a human. Does a draft make any claim not in the approved sources?",
+   "verificationJa": "",
+   "steps": [
+    "Collect new replies from the sending tool, LinkedIn tool, and dialer notes.",
+    "Classify each (positive, information request, objection, not now, referral, out of office, wrong person, unsubscribe, bounce).",
+    "Stop all sequences for that contact on every channel.",
+    "Act on the safe types directly (suppress unsubscribes and bounces, pause for out-of-office, set reminders for not-now) and draft responses for the rest.",
+    "Alert a human immediately on positive replies."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "cold-email",
+    "revops"
+   ]
+  },
+  {
+   "number": "032",
+   "slug": "the-cold-domain-health-loop",
+   "title": "The cold-domain health loop",
+   "titleJa": "送信ドメイン健全性ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "outbound",
+    "label": "Outbound",
+    "labelJa": "アウトバウンド"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily for bounces; weekly for placement and reputation",
+   "triggerType": "time",
+   "trigger": "A sending domain or mailbox crosses a stop-loss threshold.",
+   "triggerJa": "送信ドメインまたはメールボックスが損切りの閾値を越えたとき",
+   "description": "Protect cold sending infrastructure before a bad week burns domains.",
+   "descriptionJa": "悪い1週間でドメインを焼く前に、コールドメールの送信基盤を守る。",
+   "exitCondition": "All healthy → log. Escalate immediately on spam complaints near 0.1% or a primary-domain problem.",
+   "exitConditionJa": "すべて健全なら記録する。苦情率が0.1%に近づいたとき、または主要ドメインに問題が出たときは直ちに人に上げる。",
+   "verification": "Is the drop one bad list or the infrastructure? A single campaign's bounces point at the list; every campaign on a domain dropping points at the domain.",
+   "verificationJa": "",
+   "steps": [
+    "Pull per-mailbox and per-campaign bounce rates, spam complaints, and reply rates.",
+    "Weekly: run seed placement tests, check Google Postmaster Tools and Microsoft SNDS, and check blocklists.",
+    "Pause campaigns over 2% bounces; pull mailboxes under ~70% inbox placement into warmup; flag domains on blocklists.",
+    "Swap in spare warmed domains to keep volume steady."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "cold-email"
+   ]
+  },
+  {
+   "number": "033",
+   "slug": "the-sequence-retro-loop",
+   "title": "The sequence-retro loop",
+   "titleJa": "シーケンス振り返りループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "outbound",
+    "label": "Outbound",
+    "labelJa": "アウトバウンド"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "Sequences have enough new sends to compare (roughly 300+ per variant).",
+   "triggerJa": "比較できるだけの新規送信（目安として1パターンあたり300通以上）が溜まったとき",
+   "description": "Keep what works, kill what doesn't, and learn which signals, segments, and channels produce meetings.",
+   "descriptionJa": "効いているものを残し、効かないものを止め、どのシグナル・セグメント・チャネルが商談を生むかを学ぶ。",
+   "exitCondition": "Too few sends to judge → report volumes only. Never judge on open rates.",
+   "exitConditionJa": "判断するには送信数が少なければ件数のみ報告する。開封率で良し悪しを判断しない。",
+   "verification": "Are the samples big enough? Did deliverability change in the period (check the cold-domain health log) before blaming copy?",
+   "verificationJa": "",
+   "steps": [
+    "Pull, per sequence, step, segment, signal, and channel: sends, replies, positive replies, meetings.",
+    "Compare against the previous period and against each other.",
+    "Read the no-reasons and objections from the reply log.",
+    "Propose: retire losing sequences, test one new variant, and shift volume toward the best signal-and-segment pairs."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "cold-email",
+    "prospecting",
+    "analytics"
+   ]
+  },
+  {
+   "number": "034",
+   "slug": "the-reply-fed-expansion-loop",
+   "title": "The reply-fed expansion loop",
+   "titleJa": "返信起点のターゲット拡張ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "outbound",
+    "label": "Outbound",
+    "labelJa": "アウトバウンド"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "Roughly 30 or more positive replies and booked meetings have built up since the last run, enough to see a pattern.",
+   "triggerJa": "前回以降、好意的な返信と設定済み商談が30件程度たまり、傾向が読めるようになったとき",
+   "description": "Let the people who actually reply correct who gets targeted next, and source new accounts that look like them.",
+   "descriptionJa": "実際に返信した相手を基準に対象を補正し、似た企業を新たに集める。",
+   "exitCondition": "Too few positive replies → log \"not enough replies yet\" and exit. No trait over-represented → report \"repliers match the ICP\" and change nothing. Never enroll an expansion segment without human approval, and never re-add anyone who opted out or received a breakup email. Retire an expansion segment that trails the base list after about 300 sends.",
+   "exitConditionJa": "好意的な返信が少なければ「まだ判断できない」と記録して終える。偏った属性が無ければ「ICPと一致」と報告し何も変えない。拡張セグメントの投入は人の承認を要し、配信停止者や終了メール送付済みの相手を再追加しない。約300通で元のリストに劣る拡張セグメントは撤収する。",
+   "verification": "Is the trait over-represented among repliers, or just common on the list? Were the replies positive, or only polite? Did one campaign, one sender, or one week produce most of them? Does the micro-segment still pass the ICP's disqualifiers?",
+   "verificationJa": "",
+   "steps": [
+    "Pull positive replies and booked meetings from the reply-triage log since the last run, each with its sequence, segment, and signal.",
+    "Enrich each replier: role, seniority, company size, industry, stack, and the signal that was live when they replied.",
+    "Compare the repliers with everyone who was sent to. For each trait, set its share of positive replies against its share of sends.",
+    "Group the over-represented traits into two to four micro-segments, each sharing one trait and one pain. Drop any group built on fewer than about 8 repliers.",
+    "Source lookalike accounts for each micro-segment (see the prospecting skill's sourcing reference). Remove customers, open deals, accounts already in a sequence, and everyone on the suppression list.",
+    "Propose each as a named segment with its size, the evidence behind it, and a draft angle built on what its repliers said. Stage it for approval."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "prospecting",
+    "cold-email",
+    "revops"
+   ]
+  },
+  {
+   "number": "035",
+   "slug": "the-onboarding-drop-off-loop",
+   "title": "The onboarding drop-off loop",
+   "titleJa": "オンボーディング離脱ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "activation",
+    "label": "Activation",
+    "labelJa": "アクティベーション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "An onboarding step's drop exceeds benchmark or regresses vs. last period.",
+   "triggerJa": "オンボーディングのある段階の離脱が基準を超えた、または前期より悪化したとき",
+   "description": "Find and fix the biggest leak between signup and first value.",
+   "descriptionJa": "登録から初回価値提供までの、最も大きな漏れを見つけて塞ぐ。",
+   "exitCondition": "Sample too small → widen window or skip.",
+   "exitConditionJa": "サンプルが少なすぎる場合は期間を広げるか見送る。",
+   "verification": "Enough new users through the funnel for step rates to be significant?",
+   "verificationJa": "",
+   "steps": [
+    "Pull the activation funnel step-by-step (signup → key action → aha).",
+    "Identify the worst-dropping step vs. benchmark and last period.",
+    "Diagnose likely cause; propose one focused fix + how to measure it."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "onboarding",
+    "analytics",
+    "cro"
+   ]
+  },
+  {
+   "number": "036",
+   "slug": "the-signup-funnel-leak-loop",
+   "title": "The signup-funnel-leak loop",
+   "titleJa": "登録導線の漏れ検知ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "activation",
+    "label": "Activation",
+    "labelJa": "アクティベーション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A signup/checkout step regresses vs. baseline.",
+   "triggerJa": "登録・決済のある段階が基準値より後退したとき",
+   "description": "Keep the signup/checkout path converting as the site changes.",
+   "descriptionJa": "サイトの変更に伴って登録・決済導線のCVRが落ちないようにする。",
+   "exitCondition": "No regression and no test-worthy idea → skip.",
+   "exitConditionJa": "後退も検証に値する仮説も無ければ見送る。",
+   "verification": "Rule out tracking breakage before declaring a real drop.",
+   "verificationJa": "",
+   "steps": [
+    "Pull conversion by step across the signup/checkout flow.",
+    "Compare to baseline; flag regressions (a deploy or copy change may have hurt it).",
+    "Draft a hypothesis + test for the worst step (hand test execution to `ab-testing`)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "signup",
+    "cro",
+    "analytics",
+    "ab-testing"
+   ]
+  },
+  {
+   "number": "037",
+   "slug": "the-lead-capture-asset-loop",
+   "title": "The lead-capture-asset loop",
+   "titleJa": "リード獲得資産ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "activation",
+    "label": "Activation",
+    "labelJa": "アクティベーション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A lead magnet, free tool, or opt-in underperforms on capture rate.",
+   "triggerJa": "リードマグネット・無料ツール・オプトインの獲得率が低迷しているとき",
+   "description": "Keep top-of-funnel capture assets (lead magnets + free tools) converting visitors to leads.",
+   "descriptionJa": "ホワイトペーパーや無料ツールなどの獲得資産を、訪問者をリードに変え続ける状態に保つ。",
+   "exitCondition": "All assets healthy → skip.",
+   "exitConditionJa": "すべての資産が健全なら見送る。",
+   "verification": "Enough traffic per asset for the capture rate to be meaningful?",
+   "verificationJa": "",
+   "steps": [
+    "Pull view → capture conversion for each lead magnet, free tool, and opt-in.",
+    "Flag underperformers vs. benchmark; diagnose (offer, placement, form friction, targeting).",
+    "Propose a fix or refresh (new angle, better placement, reduced friction)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "lead-magnets",
+    "free-tools",
+    "cro",
+    "popups"
+   ]
+  },
+  {
+   "number": "038",
+   "slug": "the-feature-adoption-loop",
+   "title": "The feature-adoption loop",
+   "titleJa": "機能活用促進ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "activation",
+    "label": "Activation",
+    "labelJa": "アクティベーション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A sticky/valuable feature is underused by a segment that would benefit.",
+   "triggerJa": "価値の高い機能が、恩恵を受けるはずのセグメントで使われていないとき",
+   "description": "Drive adoption of the features that correlate with retention.",
+   "descriptionJa": "継続率と相関する機能の利用を広げる。",
+   "exitCondition": "No clear feature × segment gap → skip.",
+   "exitConditionJa": "機能×セグメントの明確な差が無ければ見送る。",
+   "verification": "Is the feature genuinely valuable to that segment, or would the nudge be noise? Don't push features people rationally skip.",
+   "verificationJa": "",
+   "steps": [
+    "Identify high-retention-correlated features and the segments not using them.",
+    "Pick the highest-leverage feature × segment.",
+    "Draft an in-app nudge or email to drive adoption."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "onboarding",
+    "emails",
+    "analytics"
+   ]
+  },
+  {
+   "number": "039",
+   "slug": "the-churn-signal-loop",
+   "title": "The churn-signal loop",
+   "titleJa": "解約予兆への介入ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "retention",
+    "label": "Retention",
+    "labelJa": "リテンション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily (or on-trigger)",
+   "triggerType": "time",
+   "trigger": "An account newly crosses a churn-risk threshold and isn't already in an intervention.",
+   "triggerJa": "顧客が新たに解約リスクの閾値を越え、まだ介入対象になっていないとき",
+   "description": "Intervene inside the short window before an at-risk account leaves.",
+   "descriptionJa": "解約リスクの高い顧客が離れる前の短い期間に介入する。",
+   "exitCondition": "No newly at-risk accounts → skip. Escalate high-value accounts to a human rather than auto-emailing.",
+   "exitConditionJa": "新規のリスク顧客が無ければ見送る。重要顧客は自動メールではなく人に上げる。",
+   "verification": "Is the \"drop\" a real trend or a weekend/holiday dip? Compare to the account's own baseline.",
+   "verificationJa": "",
+   "steps": [
+    "Score accounts on churn-risk signals (usage decline, seat drop, dunning, support escalations).",
+    "Segment newly at-risk accounts.",
+    "Match each to the right intervention (re-engagement email, CS outreach, offer); stage it."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "churn-prevention",
+    "analytics",
+    "emails"
+   ]
+  },
+  {
+   "number": "040",
+   "slug": "the-lifecycle-email-refresh-loop",
+   "title": "The lifecycle-email-refresh loop",
+   "titleJa": "ライフサイクルメール刷新ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "retention",
+    "label": "Retention",
+    "labelJa": "リテンション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A sequence email underperforms on real engagement or contains stale content.",
+   "triggerJa": "シーケンス内のメールの実質的な反応が落ちた、または内容が古くなったとき",
+   "description": "Keep automated sequences performing as the product and audience evolve.",
+   "descriptionJa": "製品と顧客層の変化に合わせて、自動配信シーケンスの成果を維持する。",
+   "exitCondition": "All sequences healthy → skip. **Pause and escalate any sequence with rising complaint/bounce rates — that's a deliverability emergency, not a copy tweak.**",
+   "exitConditionJa": "すべて健全なら見送る。苦情率・バウンス率が上昇しているシーケンスは停止して人に上げる。これは文面の調整ではなく到達性の緊急事態である。",
+   "verification": "Enough sends per email for rates to be meaningful?",
+   "verificationJa": "",
+   "steps": [
+    "Pull per-email performance — clicks, conversions, replies, unsubscribes, spam complaints, bounces (**not opens** — open tracking is unreliable post-privacy-changes).",
+    "Flag weak performers and stale references (old features, dates, pricing).",
+    "Draft rewrites or subject-line tests for the bottom performers."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "emails",
+    "analytics",
+    "copy-editing"
+   ]
+  },
+  {
+   "number": "041",
+   "slug": "the-re-engagement-loop",
+   "title": "The re-engagement loop",
+   "titleJa": "休眠復帰ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "retention",
+    "label": "Retention",
+    "labelJa": "リテンション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A user newly crosses the inactivity threshold.",
+   "triggerJa": "利用者が新たに非アクティブの閾値を越えたとき",
+   "description": "Win back dormant users before they're gone for good.",
+   "descriptionJa": "完全に離れる前に、休眠した利用者を呼び戻す。",
+   "exitCondition": "After N unsuccessful attempts, move to sunset — not another email.",
+   "exitConditionJa": "N回試みて成果が無ければ、さらにメールを送らず終了処理へ移す。",
+   "verification": "Truly dormant, or just low-frequency-by-design users? Don't nag healthy accounts.",
+   "verificationJa": "",
+   "steps": [
+    "Identify users newly crossing the inactivity threshold.",
+    "Pick the win-back angle (new feature, offer, \"we miss you,\" sunset warning).",
+    "Draft the message; set suppression so they aren't re-hit next week."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "emails",
+    "sms",
+    "offers"
+   ]
+  },
+  {
+   "number": "042",
+   "slug": "the-email-deliverability-loop",
+   "title": "The email-deliverability loop",
+   "titleJa": "メール到達性ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "retention",
+    "label": "Retention",
+    "labelJa": "リテンション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "Bounce, complaint, or unsubscribe rates rise, or list-hygiene decays.",
+   "triggerJa": "バウンス率・苦情率・配信停止率が上がった、またはリストの鮮度が落ちたとき",
+   "description": "Protect sender reputation and inbox placement.",
+   "descriptionJa": "送信者レピュテーションと受信トレイへの到達を守る。",
+   "exitCondition": "All metrics healthy → log and skip. **Escalate a complaint-rate spike immediately** — reputation damage compounds fast.",
+   "exitConditionJa": "すべて健全なら記録して見送る。苦情率の急増は直ちに人に上げる。レピュテーションの毀損は急速に重なる。",
+   "verification": "Is a spike a one-off send or a trend? Correlate with recent campaigns.",
+   "verificationJa": "",
+   "steps": [
+    "Monitor bounces, spam complaints, unsubscribes, domain/DKIM/SPF/DMARC health, and inbox-placement signals.",
+    "Flag rising problem rates or authentication issues.",
+    "Recommend actions: suppress hard bounces, sunset chronically unengaged, fix auth, throttle."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "emails",
+    "analytics"
+   ]
+  },
+  {
+   "number": "043",
+   "slug": "the-voice-of-customer-loop",
+   "title": "The voice-of-customer loop",
+   "titleJa": "顧客の声の活用ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "retention",
+    "label": "Retention",
+    "labelJa": "リテンション"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "New feedback (NPS, surveys, support tickets, reviews, calls) has arrived.",
+   "triggerJa": "新しいフィードバック（NPS・アンケート・問い合わせ・レビュー・商談記録）が届いたとき",
+   "description": "Route feedback to the right action **and** mine it for marketing inputs.",
+   "descriptionJa": "フィードバックを適切な対応へ振り分け、同時にマーケティングの素材として活用する。",
+   "exitCondition": "No new feedback → skip. Escalate sensitive/legal complaints to a human.",
+   "exitConditionJa": "新規フィードバックが無ければ見送る。機微な内容や法務に関わる苦情は人に上げる。",
+   "verification": "Is a theme a real pattern or one loud voice? Require a minimum count before acting on it.",
+   "verificationJa": "",
+   "steps": [
+    "Collect new feedback across sources.",
+    "Route: detractors/at-risk → save motion (`churn-prevention`); promoters → referral/review ask (`referrals`); recurring pain/desire → experiment + copy inputs.",
+    "Extract verbatim customer language for copy, FAQ, and objection-handling."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "customer-research",
+    "churn-prevention",
+    "referrals",
+    "copywriting"
+   ]
+  },
+  {
+   "number": "044",
+   "slug": "the-trial-conversion-loop",
+   "title": "The trial-conversion loop",
+   "titleJa": "トライアル転換ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A trial user reaches a conversion-relevant moment (mid-trial, near-expiry, activated-but-not-paid).",
+   "triggerJa": "トライアル利用者が転換に関わる節目（中間・期限間近・活用済みだが未課金）に達したとき",
+   "description": "Move more trials to paid with well-timed nudges.",
+   "descriptionJa": "適切なタイミングの後押しで、トライアルから有料への転換を増やす。",
+   "exitCondition": "No trials at an actionable stage → skip. Don't over-message a single trial.",
+   "exitConditionJa": "対応すべき段階のトライアルが無ければ見送る。1人に過剰に接触しない。",
+   "verification": "Is the user activated enough for a paid push to land, or do they need more value first?",
+   "verificationJa": "",
+   "steps": [
+    "Segment active trials by stage and activation level.",
+    "Match each to the right nudge (value recap, use-case tip, near-expiry push, offer).",
+    "Stage the nudge."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "emails",
+    "paywalls",
+    "analytics",
+    "offers"
+   ]
+  },
+  {
+   "number": "045",
+   "slug": "the-pql-upgrade-intent-loop",
+   "title": "The PQL / upgrade-intent loop",
+   "titleJa": "PQL・アップグレード意向ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A free/trial user shows product-qualified buying intent (usage limits, key-feature use, team invites).",
+   "triggerJa": "無料・トライアル利用者が購買意欲の兆候（利用上限への接近・主要機能の利用・メンバー招待）を示したとき",
+   "description": "Catch high-intent users and stage upgrade outreach at the right moment.",
+   "descriptionJa": "意欲の高い利用者を捉え、適切なタイミングでアップグレードの打診を準備する。",
+   "exitCondition": "No newly qualified users → skip. Route high-value accounts to a human, don't auto-close.",
+   "exitConditionJa": "新たに条件を満たす利用者が無ければ見送る。重要顧客は自動で完結させず人に回す。",
+   "verification": "Is the signal genuine buying intent or incidental usage? Calibrate the threshold to avoid false positives.",
+   "verificationJa": "",
+   "steps": [
+    "Score free/trial users on PQL signals.",
+    "Surface newly qualified users.",
+    "Stage the right motion (in-app upgrade prompt, sales-assist for high-value, targeted email)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "analytics",
+    "sales-enablement",
+    "revops"
+   ]
+  },
+  {
+   "number": "046",
+   "slug": "the-pricing-page-experiment-loop",
+   "title": "The pricing-page-experiment loop",
+   "titleJa": "価格ページ検証ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly (tests run longer)",
+   "triggerType": "time",
+   "trigger": "No test is running on the page and there's a worthwhile hypothesis — or a running test has concluded.",
+   "triggerJa": "テストが走っておらず検証に値する仮説がある、または実施中のテストが終了したとき",
+   "description": "Improve pricing-page conversion **and revenue quality**, continuously.",
+   "descriptionJa": "価格ページのCVRと、売上の質を継続的に改善する。",
+   "exitCondition": "A test is in flight → hold. **Do not promote a variant that lifts conversion but lowers revenue-per-visitor or raises refunds/churn.**",
+   "exitConditionJa": "テスト実施中は待つ。CVRは上がっても訪問者あたり売上が下がる、または返金・解約が増えるパターンは採用しない。",
+   "verification": "Judge winners on **revenue per visitor, plan mix, refunds, downgrades, churn, and support load — not conversion rate alone.** Is the running test statistically done before you call it?",
+   "verificationJa": "",
+   "steps": [
+    "Review pricing-page conversion, plan mix, and revenue-per-visitor.",
+    "Generate one pricing/packaging/copy hypothesis, or read a concluded test.",
+    "Hand design/analysis to `ab-testing`; promote a clean winner."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "pricing",
+    "ab-testing",
+    "cro"
+   ]
+  },
+  {
+   "number": "047",
+   "slug": "the-paywall-optimization-loop",
+   "title": "The paywall-optimization loop",
+   "titleJa": "ペイウォール最適化ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "No paywall test is running and there's a hypothesis — or one has concluded.",
+   "triggerJa": "ペイウォールのテストが走っておらず仮説がある、または実施中のテストが終了したとき",
+   "description": "Improve in-app upgrade conversion without degrading revenue quality.",
+   "descriptionJa": "売上の質を落とさずに、アプリ内のアップグレード転換を改善する。",
+   "exitCondition": "Test in flight → hold. Don't promote a conversion win that raises refunds or churn.",
+   "exitConditionJa": "テスト実施中は待つ。返金や解約が増える転換改善は採用しない。",
+   "verification": "Segment by plan/cohort — an aggregate number can hide a segment that's tanking. Watch refunds/downgrades alongside conversion.",
+   "verificationJa": "",
+   "steps": [
+    "Pull paywall view → upgrade conversion and bounce points.",
+    "Form one hypothesis (trigger timing, framing, plan anchor), or read a concluded test.",
+    "Hand execution to `ab-testing`."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "paywalls",
+    "ab-testing",
+    "analytics"
+   ]
+  },
+  {
+   "number": "048",
+   "slug": "the-expansion-upsell-loop",
+   "title": "The expansion / upsell loop",
+   "titleJa": "アップセル・拡張ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "An existing paid account hits an expansion signal (usage near limits, added seats, new use case).",
+   "triggerJa": "既存の有料顧客に拡張のシグナル（利用上限への接近・席数追加・新しい用途）が出たとき",
+   "description": "Grow revenue from existing customers via well-timed upsell/cross-sell.",
+   "descriptionJa": "既存顧客からの売上を、適切なタイミングのアップセル・クロスセルで伸ばす。",
+   "exitCondition": "No expansion-ready accounts → skip. Route strategic accounts to a human.",
+   "exitConditionJa": "拡張に適した顧客が無ければ見送る。戦略的に重要な顧客は人に回す。",
+   "verification": "Is the account healthy enough that an upsell won't sour the relationship? Don't upsell an at-risk account — that's a churn loop's job.",
+   "verificationJa": "",
+   "steps": [
+    "Score paid accounts on expansion signals.",
+    "Surface newly expansion-ready accounts.",
+    "Stage the right motion (usage-based upgrade prompt, CSM outreach, cross-sell offer)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "revops",
+    "sales-enablement",
+    "emails"
+   ]
+  },
+  {
+   "number": "049",
+   "slug": "the-failed-payment-dunning-loop",
+   "title": "The failed-payment / dunning loop",
+   "titleJa": "決済失敗リカバリーループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "revenue",
+    "label": "Revenue",
+    "labelJa": "レベニュー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A payment fails or a card is about to expire.",
+   "triggerJa": "決済が失敗した、またはカードの有効期限が近いとき",
+   "description": "Recover involuntary churn — often the highest-ROI retention work.",
+   "descriptionJa": "意図しない解約を回収する。継続率の施策の中で最も費用対効果が高いことが多い。",
+   "exitCondition": "After the final retry, escalate/deactivate per policy — don't loop forever.",
+   "exitConditionJa": "最終リトライの後は方針に従って人に上げるか停止する。無限に繰り返さない。",
+   "verification": "Is the failure involuntary (card issue) vs. an intentional cancel? Don't dun someone who chose to leave.",
+   "verificationJa": "",
+   "steps": [
+    "Detect failed payments and upcoming card expirations.",
+    "Trigger the dunning sequence (retry schedule + escalating update-card messaging).",
+    "Route persistent failures to a human/CS."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "revops",
+    "emails"
+   ]
+  },
+  {
+   "number": "050",
+   "slug": "the-referral-nudge-loop",
+   "title": "The referral-nudge loop",
+   "titleJa": "紹介依頼ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "referral-advocacy",
+    "label": "Referral & Advocacy",
+    "labelJa": "紹介・アドボカシー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "A user hits a \"happy moment\" (milestone, positive NPS) and hasn't been asked recently.",
+   "triggerJa": "利用者が喜びの瞬間（節目の達成・高いNPS）を迎え、最近依頼していないとき",
+   "description": "Ask for referrals when users are most delighted.",
+   "descriptionJa": "利用者の満足度が最も高い瞬間に紹介を依頼する。",
+   "exitCondition": "No one at a happy moment → skip.",
+   "exitConditionJa": "該当する利用者が無ければ見送る。",
+   "verification": "Genuinely a happy moment, or just any event? A bad-timing ask erodes goodwill.",
+   "verificationJa": "",
+   "steps": [
+    "Identify users who just hit a happy moment and aren't in the ask-cooldown.",
+    "Match to the right ask (share link, incentive, review request).",
+    "Stage the ask."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "referrals",
+    "emails"
+   ]
+  },
+  {
+   "number": "051",
+   "slug": "the-review-and-ugc-harvest-loop",
+   "title": "The review-and-UGC-harvest loop",
+   "titleJa": "レビュー・UGC収集ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "referral-advocacy",
+    "label": "Referral & Advocacy",
+    "labelJa": "紹介・アドボカシー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "New reviews, testimonials, or user-generated content have appeared.",
+   "triggerJa": "新しいレビュー・推薦の声・ユーザー投稿が現れたとき",
+   "description": "Keep a steady flow of social proof and route it into marketing.",
+   "descriptionJa": "第三者評価を継続的に集め、マーケティングへ流す。",
+   "exitCondition": "**Verify consent and platform ToS before public reuse; add FTC-required disclosure for incentivized content.** No verifiable consent, or platform prohibits reuse → don't use. Negative/sensitive → escalate to a human, don't auto-publish.",
+   "exitConditionJa": "公開での再利用前に、同意と各プラットフォームの規約を必ず確認する。対価を伴う内容には所定の開示を付ける。同意が確認できない、または規約が再利用を禁じる場合は使わない。否定的・機微な内容は自動公開せず人に上げる。",
+   "verification": "Is it genuinely strong and on-message? Don't force weak proof into prime placement.",
+   "verificationJa": "",
+   "steps": [
+    "Collect new reviews/testimonials/UGC/mentions since last run.",
+    "Sort by strength and relevance.",
+    "Draft where each should go (site proof section, ad, social post, sales deck).",
+    "Flag anything negative for a human response."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social",
+    "referrals",
+    "sales-enablement",
+    "cro"
+   ]
+  },
+  {
+   "number": "052",
+   "slug": "the-review-site-management-loop",
+   "title": "The review-site-management loop",
+   "titleJa": "レビューサイト運用ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "referral-advocacy",
+    "label": "Referral & Advocacy",
+    "labelJa": "紹介・アドボカシー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "New reviews land on G2/Capterra/app stores, or listings drift out of date.",
+   "triggerJa": "G2・Capterra・アプリストアに新しいレビューが付いた、または掲載情報が古くなったとき",
+   "description": "Maintain reputation and conversion on third-party review platforms.",
+   "descriptionJa": "第三者レビュー媒体での評判と転換率を維持する。",
+   "exitCondition": "No new reviews/updates → skip. Human-approve responses to negative/legal-sensitive reviews.",
+   "exitConditionJa": "新規レビュー・更新が無ければ見送る。否定的・法務に関わるレビューへの返信は人の承認を要する。",
+   "verification": "Is the response specific and non-defensive? Never argue publicly with a reviewer.",
+   "verificationJa": "",
+   "steps": [
+    "Track new reviews across review sites/app stores.",
+    "Draft responses (thank promoters, address detractors constructively).",
+    "Flag listing updates needed (screenshots, features, pricing)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "sales-enablement",
+    "social",
+    "cro"
+   ]
+  },
+  {
+   "number": "053",
+   "slug": "the-case-study-sourcing-loop",
+   "title": "The case-study-sourcing loop",
+   "titleJa": "事例獲得ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "referral-advocacy",
+    "label": "Referral & Advocacy",
+    "labelJa": "紹介・アドボカシー"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Monthly",
+   "triggerType": "time",
+   "trigger": "A customer hits case-study-worthy success (strong results, milestone, enthusiastic feedback).",
+   "triggerJa": "顧客が事例にできる成果（明確な結果・節目・熱量の高い反応）に達したとき",
+   "description": "Keep a pipeline of case studies and customer stories.",
+   "descriptionJa": "導入事例と顧客ストーリーの候補を切らさない。",
+   "exitCondition": "No qualified candidates → skip. Human-approve customer outreach.",
+   "exitConditionJa": "条件を満たす候補が無ければ見送る。顧客への打診は人の承認を要する。",
+   "verification": "Are the results real and attributable, or coincidental? Verify before pitching a story.",
+   "verificationJa": "",
+   "steps": [
+    "Identify customers with standout results/engagement.",
+    "Qualify for a case study (results, willingness, logo value).",
+    "Draft the outreach + interview questions."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "sales-enablement",
+    "customer-research",
+    "referrals"
+   ]
+  },
+  {
+   "number": "054",
+   "slug": "the-weekly-marketing-review-loop",
+   "title": "The weekly-marketing-review loop",
+   "titleJa": "週次マーケティング点検ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly (Mon 9am)",
+   "triggerType": "time",
+   "trigger": "Always runs — this is the heartbeat. It \"acts\" by flagging the week's notable movers.",
+   "triggerJa": "常に実行する。これが基準の鼓動であり、その週の注目すべき変動を提示することで「動く」。",
+   "description": "One standing full-funnel pulse so nothing drifts unnoticed.",
+   "descriptionJa": "ファネル全体を毎週定点観測し、気づかないうちにずれていく状態を防ぐ。",
+   "exitCondition": "Manual disable + error-halt. On a data-source outage, report \"stale data,\" never fabricated movement. (Not \"n/a\" — even the heartbeat needs an off switch and an error path.)",
+   "exitConditionJa": "手動停止とエラー停止を備える。データ取得に障害があるときは「データが古い」と報告し、変動を捏造しない。定点観測であっても停止手段とエラー経路は必要である。",
+   "verification": "Distinguish trend from noise before raising an alarm.",
+   "verificationJa": "",
+   "steps": [
+    "Pull top-line AARRR metrics vs. last week and vs. plan.",
+    "Flag the biggest mover (good and bad) per stage.",
+    "Tie each flag to the loop or skill that should act on it; surface 1–2 experiment ideas."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "analytics",
+    "marketing-plan",
+    "marketing-ideas"
+   ]
+  },
+  {
+   "number": "055",
+   "slug": "the-experiment-backlog-loop",
+   "title": "The experiment-backlog loop",
+   "titleJa": "検証バックログ管理ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly",
+   "triggerType": "time",
+   "trigger": "New hypotheses exist to log, the backlog needs re-ranking, or a test slot is free.",
+   "triggerJa": "記録すべき新しい仮説がある、バックログの並べ替えが必要、または検証枠が空いたとき",
+   "description": "Keep the experiment pipeline full and prioritized. **Thin wrapper — defer all test design, statistical analysis, and velocity management to `ab-testing`.**",
+   "descriptionJa": "検証の候補を切らさず優先順位を保つ。テスト設計・統計処理・実施速度の管理は専用スキルに委ね、本ループは薄く保つ。",
+   "exitCondition": "Backlog full and a test running → just log new ideas. Don't duplicate `ab-testing`'s job.",
+   "exitConditionJa": "バックログが十分でテストも実施中なら、新しい案を記録するだけにする。検証の専用スキルの役割を重複して持たない。",
+   "verification": "Is the top idea actually testable with current traffic, or ICE-inflated?",
+   "verificationJa": "",
+   "steps": [
+    "Harvest new hypotheses from the week (data, research, competitors, support, other loops).",
+    "Re-rank the backlog with ICE.",
+    "If a slot is free, hand the top idea to `ab-testing`; if a test concluded there, log the learning."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "ab-testing` (owner)",
+    "cro",
+    "analytics"
+   ]
+  },
+  {
+   "number": "056",
+   "slug": "the-analytics-anomaly-loop",
+   "title": "The analytics-anomaly loop",
+   "titleJa": "指標の異常検知ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A tracked metric breaks its expected band (spike or drop beyond normal variance).",
+   "triggerJa": "追跡中の指標が通常の変動幅を超えて跳ねた、または落ちたとき",
+   "description": "Catch anything breaking — good or bad — before it runs for days unnoticed.",
+   "descriptionJa": "良いものも悪いものも含め、異常が何日も放置される前に捉える。",
+   "exitCondition": "All metrics in-band → silent (no alert = good). Escalate a revenue/spend anomaly immediately.",
+   "exitConditionJa": "すべて範囲内なら通知しない（通知が無いことが正常の合図）。売上・費用の異常は直ちに人に上げる。",
+   "verification": "Is the anomaly real or a tracking/seasonality artifact? Check for known causes (holiday, launch, deploy) before alarming.",
+   "verificationJa": "",
+   "steps": [
+    "Check key metrics (traffic, signups, conversion, revenue, spend) against their normal range.",
+    "Flag anomalies; separate \"real event\" from \"tracking artifact.\"",
+    "Route each to the responsible loop/owner for diagnosis."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "analytics"
+   ]
+  },
+  {
+   "number": "057",
+   "slug": "the-brand-mention-reputation-loop",
+   "title": "The brand-mention / reputation loop",
+   "titleJa": "ブランド言及・評判ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Daily",
+   "triggerType": "time",
+   "trigger": "A meaningful brand mention appears anywhere (not just where you're listening for engagement).",
+   "triggerJa": "意味のあるブランド言及が、監視対象に限らずどこかに現れたとき",
+   "description": "Monitor and protect reputation; respond where it matters.",
+   "descriptionJa": "評判を監視して守り、必要な場所にだけ反応する。",
+   "exitCondition": "No meaningful mentions → skip. **Always human-approve responses to negative/crisis mentions** — never auto-reply to a complaint.",
+   "exitConditionJa": "意味のある言及が無ければ見送る。否定的・危機的な言及への返信は必ず人の承認を要する。苦情に自動返信しない。",
+   "verification": "Does a negative mention need a response, or would engaging amplify it? Judge reach + legitimacy.",
+   "verificationJa": "",
+   "steps": [
+    "Scan the open web/social/forums for brand mentions.",
+    "Classify sentiment + reach + risk.",
+    "Route: positive → amplify/thank; negative/risky → drafted response for human review; unlinked mention → backlink-prospecting."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social",
+    "public-relations"
+   ]
+  },
+  {
+   "number": "058",
+   "slug": "the-tracking-qa-loop",
+   "title": "The tracking-QA loop",
+   "titleJa": "計測QAループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Weekly (and on deploy / campaign launch)",
+   "triggerType": "time",
+   "trigger": "Analytics, pixels, UTMs, or conversion events are missing, misfiring, or misconfigured.",
+   "triggerJa": "解析・タグ・UTM・コンバージョンイベントが欠落・誤発火・誤設定になったとき",
+   "description": "Keep the measurement layer trustworthy — every other loop depends on it.",
+   "descriptionJa": "計測の層を信頼できる状態に保つ。他のすべてのループがここに依存する。",
+   "exitCondition": "All tracking healthy → log \"clean.\" **Escalate a broken revenue/conversion event immediately** — every downstream loop is blind until it's fixed.",
+   "exitConditionJa": "計測が健全なら「問題なし」と記録する。売上・CVイベントの破損は直ちに人に上げる。直るまで下流のループはすべて盲目になる。",
+   "verification": "Is it truly broken, or an expected change? Confirm against a known-good baseline.",
+   "verificationJa": "",
+   "steps": [
+    "Verify key events fire correctly, pixels are present, UTMs are consistent, and conversions attribute.",
+    "Flag broken/missing/duplicate tracking, especially after deploys or new campaigns.",
+    "Recommend fixes."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "analytics"
+   ]
+  },
+  {
+   "number": "059",
+   "slug": "the-claim-drift-loop",
+   "title": "The claim-drift loop",
+   "titleJa": "表記の実態ずれ検知ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "On every deploy or merge to the product, or daily",
+   "triggerType": "time",
+   "trigger": "A product change (price, plan limit, feature, integration, supported platform) makes a statement on a marketing surface false.",
+   "triggerJa": "製品の変更（価格・プラン上限・機能・連携・対応環境）によって、どこかの表記が事実と異なるようになったとき",
+   "description": "Stop the site, docs, comparison pages, and ads from describing a product that no longer exists.",
+   "descriptionJa": "サイト・ドキュメント・比較ページ・広告が、既に存在しない仕様を説明し続ける状態を止める。",
+   "exitCondition": "No customer-facing changes → log \"no action.\" Pricing and legal claims always go to a human before publishing.",
+   "exitConditionJa": "顧客に見える変更が無ければ「対応なし」と記録する。価格と法的主張は公開前に必ず人を通す。",
+   "verification": "Has the change shipped to customers, or is it behind a flag or still in beta? Only correct facts that are live.",
+   "verificationJa": "",
+   "steps": [
+    "Read the product changes since the last run: merged PRs, commits, release notes, pricing config.",
+    "Pick out the ones that change a customer-facing fact.",
+    "Search every marketing surface for the old fact (pages, docs, comparison tables, FAQ, structured data, ad copy, email templates) and stage corrections.",
+    "For new capabilities, add a backlog item: which queries or comparisons can the product now win?"
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "product-marketing",
+    "copy-editing",
+    "competitors",
+    "pricing"
+   ]
+  },
+  {
+   "number": "060",
+   "slug": "the-campaign-postmortem-loop",
+   "title": "The campaign-postmortem loop",
+   "titleJa": "キャンペーン振り返りループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "On campaign end (event-based)",
+   "triggerType": "proactive",
+   "trigger": "A campaign (launch, promo, seasonal push) concludes.",
+   "triggerJa": "キャンペーン（ローンチ・販促・季節施策）が終了したとき",
+   "description": "Capture results, lessons, and reusable assets so each campaign compounds.",
+   "descriptionJa": "結果・学び・再利用できる資産を残し、キャンペーンごとに積み上がるようにする。",
+   "exitCondition": "No concluded campaign → skip.",
+   "exitConditionJa": "終了したキャンペーンが無ければ見送る。",
+   "verification": "Are conclusions supported by the data, or hindsight narrative? Separate correlation from cause.",
+   "verificationJa": "",
+   "steps": [
+    "Pull final campaign results vs. goals.",
+    "Capture what worked, what didn't, and why; save reusable assets (copy, creative, workflows).",
+    "Feed learnings into the experiment backlog and the next plan; log follow-ups.",
+    "Propose the lessons that should change future work as rows for the **Learnings** table in the product-marketing context doc (see `loop-state.md`)."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "analytics",
+    "marketing-plan",
+    "product-marketing"
+   ]
+  },
+  {
+   "number": "061",
+   "slug": "the-launch-reaction-loop",
+   "title": "The launch-reaction loop",
+   "titleJa": "ローンチ直後の反応把握ループ",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/references/loop-catalog.md",
+   "category": {
+    "slug": "ongoing-ops-meta",
+    "label": "Ongoing Ops / Meta",
+    "labelJa": "運用・メタ"
+   },
+   "author": "Corey Haines / marketingskills",
+   "cadence": "Hourly to every few hours for the first 24 hours after a launch (event-based)",
+   "triggerType": "time",
+   "trigger": "A launch, pricing change, or major announcement goes live.",
+   "triggerJa": "ローンチ・価格変更・重要な告知が公開されたとき",
+   "description": "Hear how people actually react while there's still time to adjust messaging, answer questions, and fix confusion.",
+   "descriptionJa": "訴求の調整・質問への回答・誤解の解消が間に合ううちに、実際の反応を把握する。",
+   "exitCondition": "Stops after 24 hours, then hands off to the campaign-postmortem loop. Escalate a crisis or a security report to a human immediately.",
+   "exitConditionJa": "24時間で停止し、キャンペーン振り返りループへ引き継ぐ。危機的事象やセキュリティ報告は直ちに人に上げる。",
+   "verification": "Is a theme a pattern, or one loud thread? Weight by count and by who's saying it.",
+   "verificationJa": "",
+   "steps": [
+    "Pull posts, replies, and threads about the launch across X (Grok can search it directly), LinkedIn, Reddit, Hacker News, and Product Hunt.",
+    "Group reactions: praise, confusion, objections, bugs, pricing pushback.",
+    "Draft replies and messaging fixes (a clearer headline, an FAQ entry) for the top themes; route bugs to the product team."
+   ],
+   "stepsJa": [],
+   "keywords": [
+    "social` (see its `references/listening.md`)",
+    "launch",
+    "copywriting"
+   ]
+  }
+ ]
+}

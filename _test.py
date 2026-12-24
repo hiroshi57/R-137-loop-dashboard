@@ -1,130 +1,302 @@
 # -*- coding: utf-8 -*-
 import re, json, sys
-if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 
-html=open('index.html',encoding='utf-8').read()
-d=json.load(open('loops_1000.json',encoding='utf-8'))
-loops=d['loops']
-results=[]
-def ok(id,msg): results.append(('PASS',id,msg))
-def fail(id,msg): results.append(('FAIL',id,msg))
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+html = open("index.html", encoding="utf-8").read()
+d = json.load(open("loops_1000.json", encoding="utf-8"))
+loops = d["loops"]
+results = []
+
+
+def ok(id, msg):
+    results.append(("PASS", id, msg))
+
+
+def fail(id, msg):
+    results.append(("FAIL", id, msg))
+
 
 # A: 初期表示
-ok('A-1','KPI') if 'loops.length.toLocaleString' in html and 'DATA.services.length' in html else fail('A-1','KPI欠損')
-ok('A-2','エラー表示') if 'loops_1000.json を読み込めませんでした' in html else fail('A-2','エラー表示欠損')
-ok('A-3','テーマ初期化') if 'di-theme' in html and 'prefers-color-scheme: dark' in html else fail('A-3','テーマ初期化欠損')
-ok('A-4','ヘッダー件数') if 'hdCount' in html else fail('A-4','ヘッダー件数欠損')
-ok('A-5','フッター') if 'footMeta' in html and 'm.generatedAt' in html else fail('A-5','フッター欠損')
+ok(
+    "A-1", "KPI"
+) if "loops.length.toLocaleString" in html and "DATA.services.length" in html else fail(
+    "A-1", "KPI欠損"
+)
+ok("A-2", "エラー表示") if "loops_1000.json を読み込めませんでした" in html else fail(
+    "A-2", "エラー表示欠損"
+)
+ok(
+    "A-3", "テーマ初期化"
+) if "di-theme" in html and "prefers-color-scheme: dark" in html else fail(
+    "A-3", "テーマ初期化欠損"
+)
+ok("A-4", "ヘッダー件数") if "hdCount" in html else fail("A-4", "ヘッダー件数欠損")
+ok("A-5", "フッター") if "footMeta" in html and "m.generatedAt" in html else fail(
+    "A-5", "フッター欠損"
+)
 
 # B: チャート
-ok('B-1','棒グラフ') if 'chart.umd.min.js' in html and 'new Chart(' in html else fail('B-1','棒グラフ欠損')
-ok('B-2','軸タブ切替') if 'chartAxis=b.dataset.axis' in html and 'rebuildCharts' in html else fail('B-2','軸タブ切替欠損')
-ok('B-3','チャートクリック') if 'setFilter(chartAxis' in html else fail('B-3','チャートクリック欠損')
-ok('B-4','トグル解除') if 'state[key]===value' in html else fail('B-4','トグル解除欠損')
-ok('B-5','ドーナツ') if 'doughnut' in html and 'catChart' in html else fail('B-5','ドーナツ欠損')
-ok('B-6','ドーナツクリック') if 'setFilter("category"' in html else fail('B-6','ドーナツクリック欠損')
-ok('B-7','トリガーバー') if 'trigRows' in html else fail('B-7','トリガーバー欠損')
-ok('B-8','テーマ再描画') if 'rebuildCharts()' in html and 'di-theme' in html else fail('B-8','テーマ再描画欠損')
+ok("B-1", "棒グラフ") if "chart.umd.min.js" in html and "new Chart(" in html else fail(
+    "B-1", "棒グラフ欠損"
+)
+ok(
+    "B-2", "軸タブ切替"
+) if "chartAxis=b.dataset.axis" in html and "rebuildCharts" in html else fail(
+    "B-2", "軸タブ切替欠損"
+)
+ok("B-3", "チャートクリック") if "setFilter(chartAxis" in html else fail(
+    "B-3", "チャートクリック欠損"
+)
+ok("B-4", "トグル解除") if "state[key]===value" in html else fail(
+    "B-4", "トグル解除欠損"
+)
+ok("B-5", "ドーナツ") if "doughnut" in html and "catChart" in html else fail(
+    "B-5", "ドーナツ欠損"
+)
+ok("B-6", "ドーナツクリック") if 'setFilter("category"' in html else fail(
+    "B-6", "ドーナツクリック欠損"
+)
+ok("B-7", "トリガーバー") if "trigRows" in html else fail("B-7", "トリガーバー欠損")
+ok("B-8", "テーマ再描画") if "rebuildCharts()" in html and "di-theme" in html else fail(
+    "B-8", "テーマ再描画欠損"
+)
 
 # C: Pain
-ok('C-1','課題15件') if len(d['pains'])==15 else fail('C-1','課題数:'+str(len(d['pains'])))
-ok('C-2','課題選択') if 'state.pains.push(k)' in html else fail('C-2','課題選択欠損')
-ok('C-3','課題解除') if 'state.pains.splice(idx,1)' in html else fail('C-3','課題解除欠損')
-ok('C-4','複数選択バッジ') if 'pain-multi-badge' in html else fail('C-4','複数選択バッジ欠損')
+ok("C-1", "課題15件") if len(d["pains"]) == 15 else fail(
+    "C-1", "課題数:" + str(len(d["pains"]))
+)
+ok("C-2", "課題選択") if "state.pains.push(k)" in html else fail("C-2", "課題選択欠損")
+ok("C-3", "課題解除") if "state.pains.splice(idx,1)" in html else fail(
+    "C-3", "課題解除欠損"
+)
+ok("C-4", "複数選択バッジ") if "pain-multi-badge" in html else fail(
+    "C-4", "複数選択バッジ欠損"
+)
 
 # D: 検索
-ok('D-1','検索debounce') if 'debounce' in html and 'state.q=v.trim' in html else fail('D-1','検索debounce欠損')
-ok('D-2','カッコ除去') if bool(re.search(r'replace.*「」', html)) else fail('D-2','カッコ除去ロジック欠損')
-ok('D-3','シノニム') if 'SYNONYMS' in html and '"seo"' in html else fail('D-3','シノニム欠損')
-ok('D-4','検索クリア') if 'qClear' in html and 'state.q=""' in html else fail('D-4','検索クリア欠損')
-ok('D-5-7','3軸フィルタ') if all(x in html for x in ['filterAxis==="service"','filterAxis==="industry"','filterAxis = "pain"']) else fail('D-5-7','3軸フィルタ欠損')
-ok('D-8','カテゴリチップ') if 'catChips' in html and 'state.category' in html else fail('D-8','カテゴリチップ欠損')
-ok('D-9','トリガーチップ') if 'trigChips' in html and 'state.trigger' in html else fail('D-9','トリガーチップ欠損')
-ok('D-11-13','ピル・解除') if 'active-pill' in html and 'clearAll' in html else fail('D-11-13','ピル・解除欠損')
-ok('D-14','ゼロ件メッセージ') if '該当するループがありません' in html else fail('D-14','ゼロ件メッセージ欠損')
+ok("D-1", "検索debounce") if "debounce" in html and "state.q=v.trim" in html else fail(
+    "D-1", "検索debounce欠損"
+)
+ok("D-2", "カッコ除去") if bool(re.search(r"replace.*「」", html)) else fail(
+    "D-2", "カッコ除去ロジック欠損"
+)
+ok("D-3", "シノニム") if "SYNONYMS" in html and '"seo"' in html else fail(
+    "D-3", "シノニム欠損"
+)
+ok("D-4", "検索クリア") if "qClear" in html and 'state.q=""' in html else fail(
+    "D-4", "検索クリア欠損"
+)
+ok("D-5-7", "3軸フィルタ") if all(
+    x in html
+    for x in [
+        'filterAxis==="service"',
+        'filterAxis==="industry"',
+        'filterAxis = "pain"',
+    ]
+) else fail("D-5-7", "3軸フィルタ欠損")
+ok(
+    "D-8", "カテゴリチップ"
+) if "catChips" in html and "state.category" in html else fail(
+    "D-8", "カテゴリチップ欠損"
+)
+ok(
+    "D-9", "トリガーチップ"
+) if "trigChips" in html and "state.trigger" in html else fail(
+    "D-9", "トリガーチップ欠損"
+)
+ok("D-11-13", "ピル・解除") if "active-pill" in html and "clearAll" in html else fail(
+    "D-11-13", "ピル・解除欠損"
+)
+ok("D-14", "ゼロ件メッセージ") if "該当するループがありません" in html else fail(
+    "D-14", "ゼロ件メッセージ欠損"
+)
 
 # E: カード・ページネーション
-ok('E-1','24件/ページ') if 'PER_PAGE = 24' in html else fail('E-1','PER_PAGE欠損')
-ok('E-2','カードホバー') if re.search(r'\.card:hover\{[^}]*translateY\(-\d', html) else fail('E-2','カードホバー欠損')
-ok('E-3','スクロール') if 'scrollIntoView' in html else fail('E-3','スクロール欠損')
-ok('E-4','first/lastDisabled') if 'p===1?"disabled":""' in html and 'p===total?"disabled":""' in html else fail('E-4','disabled欠損')
-ok('E-5','ページ情報') if 'pinfo' in html and 'filtered.length' in html else fail('E-5','ページ情報欠損')
-ok('E-6','ページネ非表示') if 'filtered.length<=PER_PAGE' in html else fail('E-6','ページネ非表示欠損')
+ok("E-1", "24件/ページ") if "PER_PAGE = 24" in html else fail("E-1", "PER_PAGE欠損")
+ok("E-2", "カードホバー") if re.search(
+    r"\.card:hover\{[^}]*translateY\(-\d", html
+) else fail("E-2", "カードホバー欠損")
+ok("E-3", "スクロール") if "scrollIntoView" in html else fail("E-3", "スクロール欠損")
+ok(
+    "E-4", "first/lastDisabled"
+) if 'p===1?"disabled":""' in html and 'p===total?"disabled":""' in html else fail(
+    "E-4", "disabled欠損"
+)
+ok("E-5", "ページ情報") if "pinfo" in html and "filtered.length" in html else fail(
+    "E-5", "ページ情報欠損"
+)
+ok("E-6", "ページネ非表示") if "filtered.length<=PER_PAGE" in html else fail(
+    "E-6", "ページネ非表示欠損"
+)
 
 # F: モーダル
-ok('F-1','モーダル開く') if 'openModal' in html and 'overlay' in html else fail('F-1','モーダル開く欠損')
-ok('F-2','TLDR') if 'このループがすること' in html and 'tldr' in html else fail('F-2','TLDR欠損')
-ok('F-3','トリガー説明') if 'いつ動く（始まり方）' in html and 'cleanTriggerDetail' in html else fail('F-3','トリガー説明欠損')
-ok('F-4','完了条件') if '完了の合図' in html and 'exitCondition' in html else fail('F-4','完了条件欠損')
-ok('F-5','業種固有') if 'この業種での効かせ方' in html and 'ind-spec' in html else fail('F-5','業種固有欠損')
-ok('F-7-8','サイクルマップ') if 'cycle-map' in html and '1へ戻る' in html and 'flow-loop' in html else fail('F-7-8','サイクルマップ欠損')
-ok('F-9','折りたたみ') if 'details.more' in html and 'もっと詳しく見る' in html else fail('F-9','折りたたみ欠損')
-ok('F-10','モーダル閉じる') if 'closeModal' in html and 'classList.remove("show")' in html else fail('F-10','モーダル閉じる欠損')
-ok('F-11','オーバーレイクリック') if 'e.target===$(\"#overlay\")' in html else fail('F-11','オーバーレイクリック欠損')
-ok('F-12','Escキー') if 'e.key==="Escape"' in html else fail('F-12','Escキー欠損')
-ok('F-13','モーダルコピー') if 'kickoffPrompt' in html and 'mCopy' in html else fail('F-13','モーダルコピー欠損')
+ok("F-1", "モーダル開く") if "openModal" in html and "overlay" in html else fail(
+    "F-1", "モーダル開く欠損"
+)
+ok("F-2", "TLDR") if "このループがすること" in html and "tldr" in html else fail(
+    "F-2", "TLDR欠損"
+)
+ok(
+    "F-3", "トリガー説明"
+) if "いつ動く（始まり方）" in html and "cleanTriggerDetail" in html else fail(
+    "F-3", "トリガー説明欠損"
+)
+ok("F-4", "完了条件") if "完了の合図" in html and "exitCondition" in html else fail(
+    "F-4", "完了条件欠損"
+)
+ok(
+    "F-5", "業種固有"
+) if "この業種での効かせ方" in html and "ind-spec" in html else fail(
+    "F-5", "業種固有欠損"
+)
+ok(
+    "F-7-8", "サイクルマップ"
+) if "cycle-map" in html and "1へ戻る" in html and "flow-loop" in html else fail(
+    "F-7-8", "サイクルマップ欠損"
+)
+ok(
+    "F-9", "折りたたみ"
+) if "details.more" in html and "もっと詳しく見る" in html else fail(
+    "F-9", "折りたたみ欠損"
+)
+ok(
+    "F-10", "モーダル閉じる"
+) if "closeModal" in html and 'classList.remove("show")' in html else fail(
+    "F-10", "モーダル閉じる欠損"
+)
+ok("F-11", "オーバーレイクリック") if 'e.target===$("#overlay")' in html else fail(
+    "F-11", "オーバーレイクリック欠損"
+)
+ok("F-12", "Escキー") if 'e.key==="Escape"' in html else fail("F-12", "Escキー欠損")
+ok("F-13", "モーダルコピー") if "kickoffPrompt" in html and "mCopy" in html else fail(
+    "F-13", "モーダルコピー欠損"
+)
 
 # G: コピー
-ok('G-1-2','クリップボード') if 'navigator.clipboard.writeText' in html and 'execCommand("copy")' in html else fail('G-1-2','コピーロジック欠損')
-ok('G-3','コピー失敗') if 'コピーに失敗しました' in html else fail('G-3','コピー失敗トースト欠損')
+ok(
+    "G-1-2", "クリップボード"
+) if "navigator.clipboard.writeText" in html and 'execCommand("copy")' in html else fail(
+    "G-1-2", "コピーロジック欠損"
+)
+ok("G-3", "コピー失敗") if "コピーに失敗しました" in html else fail(
+    "G-3", "コピー失敗トースト欠損"
+)
 
 # H: お気に入り
-ok('H-1','お気に入りUI') if 'favorites' in html and 'fav-btn' in html and 'fav-bar' in html else fail('H-1','お気に入り欠損')
-ok('H-2','トグル') if 'favorites.has(id)' in html and 'favorites.delete(id)' in html else fail('H-2','トグル欠損')
-ok('H-3','まとめてコピー') if 'exportFavorites' in html and 'kickoffPrompt' in html else fail('H-3','まとめてコピー欠損')
-ok('H-4','全解除') if 'favorites.clear()' in html else fail('H-4','全解除欠損')
-ok('H-5','ゼロ件') if 'お気に入りがありません' in html else fail('H-5','ゼロ件トースト欠損')
+ok(
+    "H-1", "お気に入りUI"
+) if "favorites" in html and "fav-btn" in html and "fav-bar" in html else fail(
+    "H-1", "お気に入り欠損"
+)
+ok(
+    "H-2", "トグル"
+) if "favorites.has(id)" in html and "favorites.delete(id)" in html else fail(
+    "H-2", "トグル欠損"
+)
+ok(
+    "H-3", "まとめてコピー"
+) if "exportFavorites" in html and "kickoffPrompt" in html else fail(
+    "H-3", "まとめてコピー欠損"
+)
+ok("H-4", "全解除") if "favorites.clear()" in html else fail("H-4", "全解除欠損")
+ok("H-5", "ゼロ件") if "お気に入りがありません" in html else fail(
+    "H-5", "ゼロ件トースト欠損"
+)
 
 # I: パーマリンク
-ok('I-1','pushHash') if 'pushHash' in html and 'history.replaceState' in html else fail('I-1','pushHash欠損')
-ok('I-2-3','parseHash') if 'parseHash' in html and 'location.hash' in html else fail('I-2-3','parseHash欠損')
-ok('I-4','URLクリーン') if 'location.pathname+location.search' in html else fail('I-4','URLクリーン欠損')
+ok(
+    "I-1", "pushHash"
+) if "pushHash" in html and "history.replaceState" in html else fail(
+    "I-1", "pushHash欠損"
+)
+ok("I-2-3", "parseHash") if "parseHash" in html and "location.hash" in html else fail(
+    "I-2-3", "parseHash欠損"
+)
+ok("I-4", "URLクリーン") if "location.pathname+location.search" in html else fail(
+    "I-4", "URLクリーン欠損"
+)
 
 # J: テーマ
-ok('J-1-2','テーマ保存') if 'di-theme' in html and 'localStorage.setItem' in html else fail('J-1-2','テーマ保存欠損')
+ok(
+    "J-1-2", "テーマ保存"
+) if "di-theme" in html and "localStorage.setItem" in html else fail(
+    "J-1-2", "テーマ保存欠損"
+)
 
 # K: 軸詳細
-ok('K-1-4','軸詳細') if 'axisDetail' in html and 'renderAxisDetail' in html else fail('K-1-4','軸詳細欠損')
+ok("K-1-4", "軸詳細") if "axisDetail" in html and "renderAxisDetail" in html else fail(
+    "K-1-4", "軸詳細欠損"
+)
 
 # L: アクセシビリティ
-ok('L-1','フォーカス') if ':focus-visible' in html else fail('L-1','フォーカス欠損')
-ok('L-2','reduced-motion') if 'prefers-reduced-motion' in html and 'animation:none!important' in html else fail('L-2','reduced-motion欠損')
-ok('L-3-4','レスポンシブ') if 'max-width:980px' in html and 'max-width:620px' in html else fail('L-3-4','レスポンシブ欠損')
-ok('L-5','ARIA') if 'role="dialog"' in html and 'aria-modal="true"' in html else fail('L-5','ARIA欠損')
+ok("L-1", "フォーカス") if ":focus-visible" in html else fail("L-1", "フォーカス欠損")
+ok(
+    "L-2", "reduced-motion"
+) if "prefers-reduced-motion" in html and "animation:none!important" in html else fail(
+    "L-2", "reduced-motion欠損"
+)
+ok(
+    "L-3-4", "レスポンシブ"
+) if "max-width:980px" in html and "max-width:620px" in html else fail(
+    "L-3-4", "レスポンシブ欠損"
+)
+ok("L-5", "ARIA") if 'role="dialog"' in html and 'aria-modal="true"' in html else fail(
+    "L-5", "ARIA欠損"
+)
 
 # --- データ整合性 ---
-seo_med=[l for l in loops if l['serviceKey']=='seo' and l['industryKey']=='medical']
-ok('DATA-AND','SEO×医療AND: '+str(len(seo_med))+'件') if len(seo_med)>0 else fail('DATA-AND','SEO×医療 0件')
-spam=[l for l in loops if 'spam' in l['id']]
-ok('DATA-SPAM','スパムループ20本') if len(spam)==20 else fail('DATA-SPAM','スパムループ数:'+str(len(spam)))
-no_goal=[l['id'] for l in loops if not l.get('goal','').strip()]
-ok('DATA-GOAL','全ループgoal存在') if not no_goal else fail('DATA-GOAL','goal欠落:'+str(len(no_goal))+'本')
-no_exit=[l['id'] for l in loops if not l.get('exitCondition','').strip()]
-ok('DATA-EXIT','全ループexitCondition存在') if not no_exit else fail('DATA-EXIT','exitCondition欠落:'+str(len(no_exit))+'本')
-no_kick=[l['id'] for l in loops if not l.get('kickoffPrompt','').strip()]
-ok('DATA-KICK','全ループkickoffPrompt存在') if not no_kick else fail('DATA-KICK','kickoffPrompt欠落:'+str(len(no_kick))+'本')
+seo_med = [
+    l for l in loops if l["serviceKey"] == "seo" and l["industryKey"] == "medical"
+]
+ok("DATA-AND", "SEO×医療AND: " + str(len(seo_med)) + "件") if len(
+    seo_med
+) > 0 else fail("DATA-AND", "SEO×医療 0件")
+spam = [l for l in loops if "spam" in l["id"]]
+ok("DATA-SPAM", "スパムループ20本") if len(spam) == 20 else fail(
+    "DATA-SPAM", "スパムループ数:" + str(len(spam))
+)
+no_goal = [l["id"] for l in loops if not l.get("goal", "").strip()]
+ok("DATA-GOAL", "全ループgoal存在") if not no_goal else fail(
+    "DATA-GOAL", "goal欠落:" + str(len(no_goal)) + "本"
+)
+no_exit = [l["id"] for l in loops if not l.get("exitCondition", "").strip()]
+ok("DATA-EXIT", "全ループexitCondition存在") if not no_exit else fail(
+    "DATA-EXIT", "exitCondition欠落:" + str(len(no_exit)) + "本"
+)
+no_kick = [l["id"] for l in loops if not l.get("kickoffPrompt", "").strip()]
+ok("DATA-KICK", "全ループkickoffPrompt存在") if not no_kick else fail(
+    "DATA-KICK", "kickoffPrompt欠落:" + str(len(no_kick)) + "本"
+)
 
 # --- AND検索ロジック確認 ---
 import re as re2
 
+
 def _expand_test(raw):
-    if not raw: return []
+    if not raw:
+        return []
     s = raw
-    for cp in [0x300c,0x300d,0x300e,0x300f,0x201c,0x201d,0x2018,0x2019]:
+    for cp in [0x300C, 0x300D, 0x300E, 0x300F, 0x201C, 0x201D, 0x2018, 0x2019]:
         s = s.replace(chr(cp), "")
     s = s.replace(chr(0x3000), " ").strip().lower()
-    if not s: return []
+    if not s:
+        return []
     return [[t] for t in s.split()]
+
 
 # 正規化チェック（カッコ除去・小文字化）
 _nc = [
-    (chr(0x300c)+"spam"+chr(0x300d), "spam"),
+    (chr(0x300C) + "spam" + chr(0x300D), "spam"),
     ("spam", "spam"),
     ("SEO", "seo"),
     (" search ", "search"),
 ]
 _norm_ok = all(_expand_test(i)[0][0] == e for i, e in _nc)
-ok("D-2-norm", "expandQuery正規化全PASS") if _norm_ok else fail("D-2-norm", "expandQuery正規化失敗")
+ok("D-2-norm", "expandQuery正規化全PASS") if _norm_ok else fail(
+    "D-2-norm", "expandQuery正規化失敗"
+)
 
 # AND 分割チェック
 _ac = [
@@ -132,21 +304,44 @@ _ac = [
     ("spam update plan", 3, ["spam", "update", "plan"]),
     ("word", 1, ["word"]),
 ]
-_and_ok = all(len(_expand_test(r)) == n and [g[0] for g in _expand_test(r)] == toks for r, n, toks in _ac)
-ok("D-2-and", "AND分割（スペース区切り）全PASS") if _and_ok else fail("D-2-and", "AND分割失敗")
+_and_ok = all(
+    len(_expand_test(r)) == n and [g[0] for g in _expand_test(r)] == toks
+    for r, n, toks in _ac
+)
+ok("D-2-and", "AND分割（スペース区切り）全PASS") if _and_ok else fail(
+    "D-2-and", "AND分割失敗"
+)
 
 # AND 検索が index.html に実装されているか
-ok("D-2-logic", "AND検索ロジック実装済み") if "q.every(group=>group.some(" in html else fail("D-2-logic", "AND検索ロジック未実装")
+ok(
+    "D-2-logic", "AND検索ロジック実装済み"
+) if "q.every(group=>group.some(" in html else fail(
+    "D-2-logic", "AND検索ロジック未実装"
+)
 
 # スパムシノニム追加確認
-ok("D-3-spam", "スパムシノニム追加済み") if chr(0x30b9)+chr(0x30d1)+chr(0x30e0) in html and "SYNONYMS" in html else fail("D-3-spam", "スパムシノニム欠損")
+ok("D-3-spam", "スパムシノニム追加済み") if chr(0x30B9) + chr(0x30D1) + chr(
+    0x30E0
+) in html and "SYNONYMS" in html else fail("D-3-spam", "スパムシノニム欠損")
 
 # --- ループ連結（スタッキング）---
-ok("CH-1", "連結モーダル存在") if "chainOverlay" in html and "favChain" in html else fail("CH-1", "連結モーダル欠損")
-ok("CH-2", "直列・入れ子の両モード") if 'value="sequential"' in html and 'value="nested"' in html else fail("CH-2", "モード欠損")
-ok("CH-3", "全体の停止条件") if all(x in html for x in ["chainMaxTurns", "chainBudget", "chainEscalate"]) else fail("CH-3", "停止条件欠損")
-ok("CH-4", "連結の書き出し") if "chainDlSkill" in html and "chainDlMd" in html else fail("CH-4", "書き出し欠損")
-ok("CH-5", "2本未満のガード") if "chainReady" in html and "objs.length<2" in html else fail("CH-5", "ガード欠損")
+ok(
+    "CH-1", "連結モーダル存在"
+) if "chainOverlay" in html and "favChain" in html else fail("CH-1", "連結モーダル欠損")
+ok(
+    "CH-2", "直列・入れ子の両モード"
+) if 'value="sequential"' in html and 'value="nested"' in html else fail(
+    "CH-2", "モード欠損"
+)
+ok("CH-3", "全体の停止条件") if all(
+    x in html for x in ["chainMaxTurns", "chainBudget", "chainEscalate"]
+) else fail("CH-3", "停止条件欠損")
+ok(
+    "CH-4", "連結の書き出し"
+) if "chainDlSkill" in html and "chainDlMd" in html else fail("CH-4", "書き出し欠損")
+ok(
+    "CH-5", "2本未満のガード"
+) if "chainReady" in html and "objs.length<2" in html else fail("CH-5", "ガード欠損")
 
 # 連結テンプレ（B-3）の参照先が実在するか。カタログ更新で壊れたらここで落とす
 _pm = re.search(r"const CHAIN_PRESETS=\[(.*?)\n\];", html, re.S)
@@ -154,28 +349,117 @@ if not _pm:
     fail("CH-6", "CHAIN_PRESETS が見つからない")
 else:
     _slugs = {}
-    for _tag, _f in [("ff", "ff_catalog.json"), ("el", "el_catalog.json"), ("le", "le_catalog.json"),
-                     ("alh", "alh_catalog.json"), ("ale", "ale_catalog.json"), ("aw", "aw_catalog.json")]:
+    for _tag, _f in [
+        ("ff", "ff_catalog.json"),
+        ("el", "el_catalog.json"),
+        ("le", "le_catalog.json"),
+        ("alh", "alh_catalog.json"),
+        ("ale", "ale_catalog.json"),
+        ("aw", "aw_catalog.json"),
+    ]:
         try:
-            _slugs[_tag] = {l["slug"] for l in json.load(open(_f, encoding="utf-8"))["loops"]}
+            _slugs[_tag] = {
+                l["slug"] for l in json.load(open(_f, encoding="utf-8"))["loops"]
+            }
         except Exception:
             _slugs[_tag] = set()
     _groups = re.findall(r"ids:\[(.*?)\]", _pm.group(1), re.S)
-    _miss = [i for g in _groups for i in re.findall(r'"([^"]+)"', g)
-             if ":" not in i or i.split(":", 1)[1] not in _slugs.get(i.split(":", 1)[0], set())]
-    ok("CH-6", f"連結テンプレ{len(_groups)}件の参照先が全て実在") if not _miss and _groups \
-        else fail("CH-6", "テンプレの参照先が不明: " + ", ".join(_miss[:5]))
+    _miss = [
+        i
+        for g in _groups
+        for i in re.findall(r'"([^"]+)"', g)
+        if ":" not in i
+        or i.split(":", 1)[1] not in _slugs.get(i.split(":", 1)[0], set())
+    ]
+    ok(
+        "CH-6", f"連結テンプレ{len(_groups)}件の参照先が全て実在"
+    ) if not _miss and _groups else fail(
+        "CH-6", "テンプレの参照先が不明: " + ", ".join(_miss[:5])
+    )
     _short = [g for g in _groups if len(re.findall(r'"([^"]+)"', g)) < 2]
-    ok("CH-7", "各テンプレが2本以上") if not _short else fail("CH-7", f"{len(_short)}件が2本未満")
+    ok("CH-7", "各テンプレが2本以上") if not _short else fail(
+        "CH-7", f"{len(_short)}件が2本未満"
+    )
+
+# --- 新規2ソース（AL / MK）---
+ok(
+    "SRC-1", "AL/MKタブ存在"
+) if 'data-src="al"' in html and 'data-src="mk"' in html else fail("SRC-1", "タブ欠損")
+ok(
+    "SRC-2", "AL/MKセクション存在"
+) if 'id="alSection"' in html and 'id="mkSection"' in html else fail(
+    "SRC-2", "セクション欠損"
+)
+ok(
+    "SRC-3", "AL/MKローダ"
+) if "function loadAL()" in html and "function loadMK()" in html else fail(
+    "SRC-3", "ローダ欠損"
+)
+ok(
+    "SRC-4", "AL/MK起動時に読込"
+) if "loadAL();" in html and "loadMK();" in html else fail("SRC-4", "起動呼び出し欠損")
+ok(
+    "SRC-5", "お気に入り解決にal/mk"
+) if "al:AL_DATA" in html and "mk:MK_DATA" in html else fail(
+    "SRC-5", "resolveFavorite未対応"
+)
+ok("SRC-6", "normalizeLoopにAL/MK") if "l._al" in html and "l._mk" in html else fail(
+    "SRC-6", "normalizeLoop未対応"
+)
+ok("SRC-7", "プロファイル絞り込み対象") if "AL_DATA,MK_DATA" in html else fail(
+    "SRC-7", "profUnfitCount未対応"
+)
+
+# カタログの実体と、4タイプ分類・日本語訳の網羅
+for _tag, _f, _min in [("AL", "al_catalog.json", 180), ("MK", "mk_catalog.json", 61)]:
+    try:
+        _d = json.load(open(_f, encoding="utf-8"))
+        _loops = _d["loops"]
+        _noja = [
+            l["slug"]
+            for l in _loops
+            if not l.get("titleJa") or not l.get("descriptionJa")
+        ]
+        _badt = [
+            l["slug"]
+            for l in _loops
+            if l.get("triggerType") not in {"turn", "goal", "time", "proactive"}
+        ]
+        _nourl = [l["slug"] for l in _loops if not l.get("url")]
+        if len(_loops) < _min:
+            fail(f"DATA-{_tag}", f"{len(_loops)}本（{_min}本以上を期待）")
+        elif _noja:
+            fail(f"DATA-{_tag}", f"日本語訳なし {len(_noja)}件: {_noja[:3]}")
+        elif _badt:
+            fail(f"DATA-{_tag}", f"4タイプ外 {len(_badt)}件: {_badt[:3]}")
+        elif _nourl:
+            fail(f"DATA-{_tag}", f"出典URLなし {len(_nourl)}件")
+        else:
+            ok(f"DATA-{_tag}", f"{_tag} {len(_loops)}本：訳・分類・出典すべて充足")
+    except Exception as _e:
+        fail(f"DATA-{_tag}", f"読込失敗: {_e}")
+
+# ライセンス表記（外販するため、取り込んだ全ソースの帰属が要る）
+try:
+    _lic = open("THIRD_PARTY_LICENSES.txt", encoding="utf-8").read()
+    ok(
+        "LIC-1", "AL/MKのライセンス表記あり"
+    ) if "parsakhaz/awesome-loops" in _lic and "marketingskills" in _lic else fail(
+        "LIC-1", "新規ソースのライセンス表記が無い"
+    )
+except Exception as _e:
+    fail("LIC-1", f"THIRD_PARTY_LICENSES.txt を読めない: {_e}")
 
 # --- 結果 ---
-passed=[r for r in results if r[0]=="PASS"]
-failed=[r for r in results if r[0]=="FAIL"]
+passed = [r for r in results if r[0] == "PASS"]
+failed = [r for r in results if r[0] == "FAIL"]
 print(f"=== RESULT: PASS {len(passed)} / FAIL {len(failed)} / TOTAL {len(results)} ===")
 if failed:
     print("")
     print("--- FAIL ---")
-    for s,id,msg in failed: print(f"  FAIL {id}: {msg}")
+    for s, id, msg in failed:
+        print(f"  FAIL {id}: {msg}")
 print("")
 print("--- PASS ---")
-for s,id,msg in passed: print(f"  PASS {id}: {msg}")
+for s, id, msg in passed:
+    print(f"  PASS {id}: {msg}")

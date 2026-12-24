@@ -10,7 +10,7 @@ const ALLOWED_EVENTS = new Set([
 
 // loop_run の停止理由。記事の「どの条件で止まったかを残す」に対応する
 const STOP_REASONS = new Set(['success', 'max_turns', 'budget', 'no_progress', 'abort', 'manual']);
-const SOURCES = new Set(['DI', 'FF', 'EL', 'LE', 'ALH', 'ALE', 'AW', 'custom']);
+const SOURCES = new Set(['DI', 'FF', 'EL', 'LE', 'ALH', 'ALE', 'AW', 'AL', 'MK', 'custom']);
 
 /**
  * ダッシュボードの利用状況（どのループが見られているか）を記録する。

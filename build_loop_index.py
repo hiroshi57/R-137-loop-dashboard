@@ -78,7 +78,8 @@ for l in di['loops']:
 
 # --- 外部6ソース ---
 EXT = [('FF', 'ff_catalog.json'), ('EL', 'el_catalog.json'), ('LE', 'le_catalog.json'),
-       ('ALH', 'alh_catalog.json'), ('ALE', 'ale_catalog.json'), ('AW', 'aw_catalog.json')]
+       ('ALH', 'alh_catalog.json'), ('ALE', 'ale_catalog.json'), ('AW', 'aw_catalog.json'),
+       ('AL', 'al_catalog.json'), ('MK', 'mk_catalog.json')]
 for tag, path in EXT:
     d = json.load(open(os.path.join(HERE, path), encoding='utf-8'))
     for l in d['loops']:
