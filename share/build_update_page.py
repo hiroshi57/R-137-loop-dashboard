@@ -126,6 +126,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ループ追加カタログ 2026-12 — AL {n_al}本 / MK {n_mk}本</title>
+<meta name="claude:search" content="AIエージェントのループ（繰り返し実行する作業手順）を{total_new}本追加したときの一覧カタログ。型番で引ける仕様表の形で、1本ごとに分類・起動のしかた・停止条件・完了条件を並べる。ソース・分類・語の3つで絞り込み、行をクリックすると仕様が開く。製品カタログの仕様欄のような白地と罫線だけの見た目。loop catalog / agent loops / 更新のお知らせ とも呼べる。">
 <style>
   :root{{
     --ink:#1a1a1a; --sub:#6b6b6b; --rule:#d8d8d8; --rule-strong:#1a1a1a;
