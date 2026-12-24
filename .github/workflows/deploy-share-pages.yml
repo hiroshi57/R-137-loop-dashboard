@@ -1,0 +1,131 @@
+name: 共有ページを Cloudflare Pages へ配信
+
+# share/ 配下の共有用HTMLだけを Cloudflare Pages（di-loop-share）へ公開する。
+#
+# なぜダッシュボード本体を含めないか:
+#   本体の api/track.js・api/insights.js は Vercel の serverless 関数で、
+#   Cloudflare Pages Functions とは形式が違うため動かない。本体を移すと
+#   実行記録と停止理由の集計が壊れる。よって本体は Vercel のまま残し、
+#   外部依存ゼロの静的HTMLである共有ページだけをここで配る。
+#
+# なぜ Cloudflare か:
+#   Vercel の無料枠はアカウント全体で 1日100デプロイ。ダッシュボードが
+#   20本以上あるため枠に当たりやすい（2026-12-24 に実際に当たった）。
+#   Cloudflare Pages はこの制限を受けない。
+#
+# 必要な GitHub Secrets（リポジトリの Settings → Secrets and variables → Actions）:
+#   CLOUDFLARE_API_TOKEN   … Cloudflare Pages の編集権限を持つトークン
+#   CLOUDFLARE_ACCOUNT_ID  … Cloudflare のアカウントID
+#   どちらも未設定のうちは、このワークフローは失敗します（何も公開されません）。
+
+on:
+  push:
+    branches: [main]
+    # 共有ページに関係する変更のときだけ走らせる。
+    # カタログやダッシュボード本体の更新では起動しない。
+    paths:
+      - 'share/**.html'
+      - '.github/workflows/deploy-share-pages.yml'
+  workflow_dispatch:
+
+# 同時実行を1本に絞る（連続pushでの競合を防ぐ）
+concurrency:
+  group: share-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 共有ページを公開
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 公開するものを明示的に選ぶ。
+      # share/ をそのまま配ると DESIGN.md と build_update_page.py まで
+      # 公開されてしまうため、.html だけを dist へ移す。
+      - name: 公開対象だけを dist に集める
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          shopt -s nullglob
+          found=0
+          for f in share/*.html; do
+            cp "$f" dist/
+            found=1
+          done
+          if [ "$found" = "0" ]; then
+            echo "share/ に公開できる .html がありません。中止します。"
+            exit 1
+          fi
+          echo "公開するファイル:"
+          ls -la dist/
+
+      # 一覧ページ。更新が増えたときにここから辿れるようにする。
+      - name: 索引ページを作る
+        run: |
+          set -euo pipefail
+          {
+            printf '%s\n' '<!doctype html>'
+            printf '%s\n' '<html lang="ja"><head><meta charset="utf-8">'
+            printf '%s\n' '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            printf '%s\n' '<title>DI Loop Library — 共有ページ</title>'
+            printf '%s\n' '<style>body{margin:0;background:#fff;color:#1a1a1a;font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.8}'
+            printf '%s\n' '.w{max-width:720px;margin:0 auto;padding:64px 24px}'
+            printf '%s\n' 'h1{font-size:22px;margin:0 0 8px;border-bottom:2px solid #1a1a1a;padding-bottom:8px}'
+            printf '%s\n' 'p{color:#6b6b6b;font-size:13.5px}'
+            printf '%s\n' 'ul{list-style:none;padding:0;margin:24px 0 0}'
+            printf '%s\n' 'li{border-bottom:1px solid #d8d8d8;padding:12px 0}'
+            printf '%s\n' 'a{color:#1d4ed8;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}'
+            printf '%s\n' '</style></head><body><div class="w">'
+            printf '%s\n' '<h1>DI Loop Library — 共有ページ</h1>'
+            printf '%s\n' '<p>更新ごとの配布用ページです。ダッシュボード本体は <a href="https://loop-dashboard-swart.vercel.app/">loop-dashboard-swart.vercel.app</a> にあります。</p>'
+            printf '%s\n' '<ul>'
+            for f in dist/*.html; do
+              b="$(basename "$f" .html)"
+              [ "$b" = "index" ] && continue
+              t="$(sed -n 's:.*<title>\(.*\)</title>.*:\1:p' "$f" | head -1)"
+              [ -z "$t" ] && t="$b"
+              printf '<li><a href="/%s">%s</a></li>\n' "$b" "$t"
+            done
+            printf '%s\n' '</ul></div></body></html>'
+          } > dist/index.html
+          echo "索引を作成しました。"
+
+      # プロジェクトが無ければ作る（Cloudflare の管理画面での事前作成は不要）
+      - name: Cloudflare Pages プロジェクトを用意
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID が未設定です。"
+            echo "リポジトリの Settings → Secrets and variables → Actions で追加してください。"
+            exit 1
+          fi
+          if npx wrangler@3 pages project list 2>/dev/null | grep -q "di-loop-share"; then
+            echo "プロジェクト di-loop-share は既存です。"
+          else
+            echo "プロジェクト di-loop-share を作成します。"
+            npx wrangler@3 pages project create di-loop-share --production-branch main
+          fi
+
+      - name: Cloudflare Pages へデプロイ
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler@3 pages deploy dist --project-name=di-loop-share --branch=main
+
+      - name: 公開URLを表示
+        run: |
+          echo "### 公開しました" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 索引: https://di-loop-share.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
+          for f in dist/*.html; do
+            b="$(basename "$f" .html)"
+            [ "$b" = "index" ] && continue
+            echo "- https://di-loop-share.pages.dev/$b" >> "$GITHUB_STEP_SUMMARY"
+          done
