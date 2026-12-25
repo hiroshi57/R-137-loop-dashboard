@@ -164,3 +164,84 @@ python check_coverage.py && python audit_quality.py
 ```
 
 いずれも現在オールグリーン。**「網羅した」と主張する代わりに、網羅を検証する手続きを持つ**方針に変更した。
+
+---
+
+# 追補（2026-12-24）: 2か月ぶりの再調査と2ソース追加
+
+前回調査（2026-08〜10）から約2か月。「ループの種類が増えている」という見立てを受けて再調査した。
+**結論: 見立ては正しかった。** 英語圏のWebで11ポータル、GitHubで5リポジトリの新規候補を確認した。
+
+調査は4角度に分けて並列で行った（英語Web / GitHub / 日本語圏 / ベンダー公式）。
+
+## 取り込んだもの（2ソース・282本）
+
+| ソース | 本数 | ライセンス | 取り込んだ理由 |
+|---|---|---|---|
+| **AL** parsakhaz/awesome-loops | 221 | MIT | 出所が X 64件・YouTube 22件・Anthropic 9件。既存 EL との重複は4件のみ。各ループが `verifier`（検証者）と `outcome`（実績）を持つ点が他に無い |
+| **MK** coreyhaines31/marketingskills | 61 | MIT | SEO・広告・PR・CRM・レベニューのマーケ運用。既存6ソースが開発寄りで**未カバーだった事業領域**。全61本に停止条件つき |
+
+合計 1,354 → **1,636本 / 9ソース**。
+
+### 実装上の判断
+
+- AL の上流 `outcome` は**停止条件ではなく実績**（例: "49.5k views, 1.1k bookmarks on X"）だった。
+  完了条件には `verifier` を対応付け、`outcome` は別項目「実際に出た成果（原文）」として持つ。
+- 4タイプ分類の判定を正規表現で厳密化した。旧実装は部分一致だったため
+  `"every candidate"` `"every iteration"` を時間型と誤判定していた（104件が誤分類）。
+  時間語は時間の単位を伴うことを要求し、`production`（本番コードの意味）を監視と見なさないようにした。
+- MK は起動プロンプトを持たないため、手順から組み立てて配る（`mkPrompt`）。
+
+## 非取込と判断したもの（2026-12）
+
+| 対象 | 名乗る本数 | 非取込の理由 |
+|---|---|---|
+| **loopkit.net** | 90 | **90本すべてが既存 slug と一致**。完全な再配信。sitemap の slug を機械照合して確定した |
+| looprepo.dev | 148 | 正味の増分は111本あるが**ライセンス記載なし**。外販物に再掲載できない |
+| explainx.ai/loops | 104 | ライセンス記載なし。出典・作者クレジットも無い |
+| loops.show | 34 | ライセンス記載なし（正味23本） |
+| loops.fyi | 34 | ライセンス記載なし。全URLが 2026-06-12 で更新停止 |
+| agentriot.com/loops | 11 | ライセンス記載なし。本数も少ない |
+| michielhdoteth/awesome-ai-agent-tools | 103 | 49本が Forward-Future/loopy 由来。既存カタログのアグリゲータ |
+| Picrew/awesome-agent-harness | 375 | ハーネス実装のリンク集。ループ定義ではない |
+| 日本語圏のまとめ記事群 | 50〜70 | 「69パターン」「70ループ」「50選」はいずれも **Forward Future の翻訳**。取込済み |
+
+**教訓**: 本数の多さを優先度にしない。loopkit.net は本数だけ見れば2番目に大きい候補だった。
+slug 照合をしていなければ、既に持っている90本を二重に取り込んでいた。
+
+## 保留（MIT だが今回は見送り・次回の候補）
+
+ライセンスは問題ないが、利用者の判断で「まず最有力2つだけ」としたため見送った。
+
+| リポジトリ | 本数 | ライセンス | 特徴 |
+|---|---|---|---|
+| qualixar/bounded-loops | 69 | Apache-2.0 | **会計・SAP・契約・医療記録・物流**の業務ドメイン。既存の開発寄りカタログと重複が少ない |
+| ArchibongHQ/loop-dont-prompt | 75 | MIT | `goal`/`kickoff_prompt`/`check_command`/`exit_condition`/`steps` の正規化済みスキーマ |
+| gaasher/Agent-Loop-Skills | 24 | MIT | 全ループが verification-gated。SKILL.md 形式 |
+| jpoindexter/ai-agent-skills | 14 | MIT | Agent Skills 標準。README の自己申告は9だが実際は14 |
+| mrsarac/awesome-agentic-loops | 11 | MIT | catalog.json ＋ JSON Schema ＋ CI 検証。設計が最も整っている |
+
+## 公式仕様の変化（取り込み未反映・要検討）
+
+ベンダー公式を調べた結果、**4分類（turn/goal/time/proactive）そのものは変わっていない**
+（出典のブログは 2026-06-30 公開で、本文は未改訂）。ただし docs 側に直交する軸が増えていた。
+
+- **`proactive` を「schedule起動」と「event push起動」に分けるべき**。
+  後者（Channels / GitHub trigger / API trigger / Monitor）は現在の4分類に対応物が無い
+- **`impossible` という独立した終了理由**が追加された。評価器が met / not-yet-met / impossible の
+  3値を返し、impossible なら failed として記録する。現在の停止条件5分類に対応物が無い
+- 新プリミティブ: Channels / Monitor / ScheduleWakeup / Cron* / RemoteTrigger / `loop.md` / self-paced `/loop`
+- SDK: `max_turns` / `max_budget_usd`。**上限判定はモデル応答の到着後なので超過しうる**
+- 他ベンダー: Codex Goals / Codex Scheduled tasks / Copilot `/loop` `/every` / Cursor Automations /
+  Antigravity `max_total_tokens`
+
+→ 分類の見直しは全1,636本の再分類とUI変更を伴うため、別タスクとして起案する。
+
+## 継続運用（2026-12 追加）
+
+- `check_coverage.py` に AL（catalog.json）と MK（Markdown見出し）の照合を追加。
+  **この照合は実際に機能した**。作業中に AL の上流が 184 → 196 → 221 と増えたのを検知している
+- 隔週月曜の巡回タスクを登録（12日ガードで実質隔週）。本番反映だけは人が判断する
+- 共有ページは Cloudflare Pages（`di-loop-share`）へ GitHub Actions で配信。
+  Vercel の無料枠（アカウント全体で1日100デプロイ）に当たったため経路を分けた。
+  ダッシュボード本体は `api/` が Vercel 関数のため Vercel に残す
